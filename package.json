@@ -3,6 +3,8 @@
   "private": true,
   "packageManager": "pnpm@10.29.3",
   "scripts": {
+    "dev": "colima status >/dev/null 2>&1 || colima start; npx @wordpress/env start",
+    "dev:stop": "npx @wordpress/env stop",
     "lint:php": "composer lint:php",
     "i18n": "node scripts/i18n.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
