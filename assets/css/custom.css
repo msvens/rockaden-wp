@@ -724,9 +724,16 @@ html.dark .rockaden-card:hover {
   display: none;
 }
 
+/*
+ * width: on phones the post item stacks with align-items: flex-start, so
+ * without it the column sizes to its widest unbreakable child and one
+ * oversized block (e.g. a long row of carousel dots) widens the whole post
+ * past the screen. On desktop flex-basis wins and this has no effect.
+ */
 .rockaden-post-content {
   flex: 1;
   min-width: 0;
+  width: 100%;
 }
 
 /* Featured image thumbnail in post listings — mobile: stacked */
