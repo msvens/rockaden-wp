@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rockaden/letter-section",
+  "version": "0.1.0",
+  "title": "Letter Section",
+  "category": "design",
+  "icon": "visibility",
+  "description": "Content that is only in the printed letter, or only in the email. Used in info letters.",
+  "textdomain": "rockaden-theme",
+  "attributes": {
+    "showIn": { "type": "string", "default": "print", "enum": ["print", "email"] }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "render": "file:./render.php"
+}

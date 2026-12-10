@@ -38,6 +38,8 @@ require_once get_theme_file_path( 'inc/class-theme-setup.php' );
 require_once get_theme_file_path( 'inc/class-theme-shop.php' );
 require_once get_theme_file_path( 'inc/class-theme-feedback.php' );
 require_once get_theme_file_path( 'inc/class-theme-membership.php' );
+require_once get_theme_file_path( 'inc/class-theme-membership-settings.php' );
+require_once get_theme_file_path( 'inc/class-theme-info-letter.php' );
 require_once get_theme_file_path( 'inc/class-theme-section-nav.php' );
 require_once get_theme_file_path( 'inc/class-theme-comments.php' );
 require_once get_theme_file_path( 'inc/class-theme-excerpt.php' );
@@ -73,6 +75,13 @@ add_action( 'manage_rc_feedback_posts_custom_column', [ 'Rockaden_Theme_Feedback
 // Membership requests (rc_member_request CPT, public REST endpoint behind the
 // membership-form block, emails, and the editor-only handled flow).
 Rockaden_Theme_Membership::hooks();
+
+// Membership settings: own option + page under the Membership menu.
+Rockaden_Theme_Membership_Settings::hooks();
+
+// Info letters (rc_info_letter CPT): written in the block editor, sent with the
+// membership confirmation and printable as handouts.
+Rockaden_Theme_Info_Letter::hooks();
 
 // Emoji reactions on news posts (rc_reactions meta + public REST endpoint
 // behind the reactions block and the latest-news cards).
@@ -334,6 +343,7 @@ add_action(
 		register_block_type( get_theme_file_path( 'blocks/shop-grid' ) );
 		register_block_type( get_theme_file_path( 'blocks/feedback-form' ) );
 		register_block_type( get_theme_file_path( 'blocks/membership-form' ) );
+		register_block_type( get_theme_file_path( 'blocks/letter-section' ) );
 		register_block_type( get_theme_file_path( 'blocks/footer-nav' ) );
 		register_block_type( get_theme_file_path( 'blocks/sidebar' ) );
 		register_block_type( get_theme_file_path( 'blocks/sidebar-card' ) );

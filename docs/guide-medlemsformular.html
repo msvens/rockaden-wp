@@ -16,15 +16,15 @@
 <h2 class="rc-doc-en">Step 1: Settings</h2>
 
 <p class="rc-doc-sv">
-	Under <strong>Appearance → Rockaden</strong>, avsnittet <strong>Membership form</strong>:
+	Under <strong>Medlemskap → Inställningar</strong> (Membership → Settings):
 </p>
 <p class="rc-doc-en">
-	Under <strong>Appearance → Rockaden</strong>, in the <strong>Membership form</strong> section:
+	Under <strong>Membership → Settings</strong>:
 </p>
 
 <ul>
 	<li><strong>Recipient email</strong> <span class="rc-doc-sv">— vart förfrågningarna mejlas. Tomt betyder samma adress som för feedback. Är båda tomma skickas inget mejl, men förfrågningarna sparas ändå.</span><span class="rc-doc-en">— where requests are emailed. Empty means the feedback address. If both are empty no email is sent, but requests are still saved.</span></li>
-	<li><strong>Sender name</strong> <span class="rc-doc-sv">(avsnittet <strong>Email</strong>) — namnet som visas som avsändare på mejlen från formulären. Tomt betyder webbplatsens namn. Avsändaradressen ändras inte; svar går till klubbens adress.</span><span class="rc-doc-en">(the <strong>Email</strong> section) — the name shown as the sender of the forms' emails. Empty means the site name. The sending address does not change; replies go to the club's address.</span></li>
+	<li><strong>Sender name</strong> <span class="rc-doc-sv">(i <strong>Appearance → Rockaden</strong>, avsnittet <strong>Email</strong>) — namnet som visas som avsändare på mejlen från formulären. Tomt betyder webbplatsens namn. Avsändaradressen ändras inte; svar går till klubbens adress.</span><span class="rc-doc-en">(in <strong>Appearance → Rockaden</strong>, the <strong>Email</strong> section) — the name shown as the sender of the forms' emails. Empty means the site name. The sending address does not change; replies go to the club's address.</span></li>
 	<li><strong>Schools</strong> <span class="rc-doc-sv">— en skola per rad, visas i listan för Skolschack. Lämnas den tom skriver man skolans namn själv. Förfrågningar sparar skolans namn som text, så du kan ändra listan när som helst.</span><span class="rc-doc-en">— one school per line, offered in the Skolschack list. Leave it empty to let people type the school name. Requests store the school's name as text, so the list can be changed at any time.</span></li>
 	<li><strong>Identify the member by</strong> <span class="rc-doc-sv">— födelsedatum eller fullständigt personnummer. Samla bara in det registret behöver. Ett personnummer visas bara i adminpanelen, aldrig i mejlet.</span><span class="rc-doc-en">— date of birth or full personnummer. Collect only what the register needs. A personnummer is shown in the admin only, never in the email.</span></li>
 </ul>
@@ -81,4 +81,29 @@
 </p>
 <p class="rc-doc-en">
 	Requests contain personal data, often about children. Delete them once they are no longer needed: <strong>Move to Trash</strong> in the list or on the request. WordPress empties the trash automatically after 30 days.
+</p>
+
+<h2 class="rc-doc-sv">Infobrev till den som anmäler sig</h2>
+<h2 class="rc-doc-en">Info letters for applicants</h2>
+
+<p class="rc-doc-sv">
+	Ett infobrev skickas med bekräftelsemejlet till den som anmäler sig, och kan också skrivas ut som informationsblad. Samma text används till båda, så du skriver den bara en gång.
+</p>
+<p class="rc-doc-en">
+	An info letter is sent with the confirmation email to someone who applies, and can also be printed as a handout. Both use the same text, so you only write it once.
+</p>
+
+<ul>
+	<li><strong><span class="rc-doc-sv">Skriv brevet</span><span class="rc-doc-en">Write the letter</span></strong> <span class="rc-doc-sv">— under <strong>Medlemskap → Infobrev</strong>. Du kan använda rubriker, stycken, listor, bilder, kolumner, avdelare och knappar. Kolumner står bredvid varandra i e-posten men hamnar under varandra på en mobil. Ett nytt brev börjar med logga, rubrik och en avdelning av varje slag. Med schacktillägget aktivt kan brevet också visa en sparad QR-kod (QR-koder i adminmenyn); den syns bara i utskriften, aldrig i e-posten, så lägg den i en avdelning för utskrift. Vill du utgå från ett befintligt brev, välj <strong>Duplicera</strong> i listan eller i rutan Taggar, test och utskrift; kopian blir ett utkast. Publicera brevet; utkast skickas aldrig.</span><span class="rc-doc-en">— under <strong>Membership → Info letters</strong>. Headings, paragraphs, lists, images, columns, separators and buttons are available. Columns sit side by side in the email but stack on a phone. A new letter starts with the logo, a heading and one section of each kind. With the chess plugin active, a letter can also show a saved QR code (QR Codes in the admin menu); it only appears in print, never in the email, so put it in a print-only section. To start from an existing letter, choose <strong>Duplicate</strong> in the list or in the Tags, test &amp; print box; the copy is a draft. Publish the letter; drafts are never sent.</span></li>
+	<li><strong>Letter Section</strong> <span class="rc-doc-sv">— en ruta för innehåll som bara ska finnas i utskriften (t.ex. Swish-QR-koden eller "mejla oss dina uppgifter") eller bara i mejlet (t.ex. "betala avgiften så här"). Allt utanför en sådan ruta finns i båda.</span><span class="rc-doc-en">— a box for content that is only in the printout (e.g. the Swish QR code or "email us your details") or only in the email (e.g. "pay the fee like this"). Everything outside such a box is in both.</span></li>
+	<li><strong><span class="rc-doc-sv">Platshållare</span><span class="rc-doc-en">Placeholders</span></strong> <span class="rc-doc-sv">— rutan bredvid brevet listar alla taggar med deras värden, och skriver du <code>{</code> i texten får du välja en. skriv <code>{school}</code> för den sökandes skola (bara skolor från listan <strong>Schools</strong>, annars "din skola"). Egna värden som <code>{fee}</code> anger du i <strong>Letter values</strong> under <strong>Medlemskap → Inställningar</strong>, en <code>namn = värde</code> per rad. Då räcker det att ändra avgiften på ett ställe varje termin. Ett namn som saknas visas som det står, så du ser det i ett test.</span><span class="rc-doc-en">— the box beside the letter lists every tag with its value, and typing <code>{</code> in the text lets you pick one. write <code>{school}</code> for the applicant's school (only schools from the <strong>Schools</strong> list, otherwise "your school"). Your own values such as <code>{fee}</code> go in <strong>Letter values</strong> under <strong>Membership → Settings</strong>, one <code>name = value</code> per line, so a new fee is changed in one place each term. An unknown name is shown as written, so a test reveals it.</span></li>
+	<li><strong>Info letters</strong> <span class="rc-doc-sv">(<strong>Medlemskap → Inställningar</strong>) — välj ett standardbrev per språk, och vid behov ett eget brev för en kategori. En kategori utan eget brev får standardbrevet; finns inget alls skickas bara den korta bekräftelsen. Ett brev på det andra språket skickas aldrig.</span><span class="rc-doc-en">(<strong>Membership → Settings</strong>) — choose a default letter per language and, where needed, a letter of its own for a category. A category without one gets the default; with none at all only the short confirmation is sent. A letter in the other language is never sent.</span></li>
+	<li><strong><span class="rc-doc-sv">Testa och skriv ut</span><span class="rc-doc-en">Test and print</span></strong> <span class="rc-doc-sv">— rutan <strong>Taggar, test och utskrift</strong> bredvid brevet har <strong>Skicka test till mig</strong> (mejlversionen) och <strong>Skriv ut / Spara som PDF</strong>, där du också väljer skola. Båda använder den senast sparade versionen. Förhandsvisningen visar sidorna precis som de skrivs ut. Gör PDF:en i Chrome eller Edge: i Firefox och Safari kan sidnumren saknas och webbläsarens egna sidhuvuden (datum, adress) skrivas ut.</span><span class="rc-doc-en">— the <strong>Tags, test &amp; print</strong> box beside the letter has <strong>Send test to me</strong> (the email version) and <strong>Print / Save as PDF</strong>, where you can also choose the school. Both use the last saved version. The preview shows the pages exactly as they print. Make the PDF in Chrome or Edge: in Firefox and Safari the page numbers may be missing and the browser's own headers (date, address) may be printed.</span></li>
+</ul>
+
+<p class="rc-doc-sv">
+	På förfrågan syns vilket infobrev som skickades, och om brevet har ändrats sedan dess.
+</p>
+<p class="rc-doc-en">
+	The request shows which info letter was sent, and whether the letter has been edited since.
 </p>

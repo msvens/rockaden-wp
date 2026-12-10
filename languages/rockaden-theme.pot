@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T07:58:39+00:00\n"
+"POT-Creation-Date: 2026-12-10T12:40:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rockaden-theme\n"
@@ -58,7 +58,7 @@ msgstr ""
 #: blocks/membership-form/render.php:322
 #: inc/class-theme-feedback.php:214
 #: inc/class-theme-feedback.php:267
-#: inc/class-theme-membership.php:812
+#: inc/class-theme-membership.php:824
 msgid "Name"
 msgstr ""
 
@@ -69,8 +69,8 @@ msgstr ""
 #: inc/class-theme-feedback.php:216
 #: inc/class-theme-feedback.php:269
 #: inc/class-theme-feedback.php:288
-#: inc/class-theme-membership.php:818
-#: inc/class-theme-membership.php:1233
+#: inc/class-theme-membership.php:830
+#: inc/class-theme-membership.php:1300
 msgid "Email"
 msgstr ""
 
@@ -79,8 +79,8 @@ msgid "Optional — add it if you'd like us to be able to contact you."
 msgstr ""
 
 #: blocks/feedback-form/render.php:54
-#: inc/class-theme-membership.php:920
-#: inc/class-theme-membership.php:1088
+#: inc/class-theme-membership.php:932
+#: inc/class-theme-membership.php:1155
 msgid "Message"
 msgstr ""
 
@@ -139,8 +139,8 @@ msgid "Required field"
 msgstr ""
 
 #: blocks/membership-form/render.php:173
-#: inc/class-theme-membership.php:811
-#: inc/class-theme-membership.php:1232
+#: inc/class-theme-membership.php:823
+#: inc/class-theme-membership.php:1299
 msgid "Category"
 msgstr ""
 
@@ -157,8 +157,8 @@ msgid "Last name"
 msgstr ""
 
 #: blocks/membership-form/render.php:209
-#: inc/class-theme-membership.php:905
-#: inc/class-theme-membership.php:1077
+#: inc/class-theme-membership.php:917
+#: inc/class-theme-membership.php:1121
 msgid "Personal identity number"
 msgstr ""
 
@@ -167,7 +167,7 @@ msgid "YYYYMMDD-NNNN"
 msgstr ""
 
 #: blocks/membership-form/render.php:221
-#: inc/class-theme-membership.php:813
+#: inc/class-theme-membership.php:825
 msgid "Date of birth"
 msgstr ""
 
@@ -178,7 +178,8 @@ msgstr ""
 #: blocks/membership-form/render.php:236
 #: blocks/membership-form/render.php:240
 #: blocks/membership-form/render.php:252
-#: inc/class-theme-membership.php:827
+#: inc/class-theme-info-letter.php:960
+#: inc/class-theme-membership.php:839
 msgid "School"
 msgstr ""
 
@@ -187,12 +188,12 @@ msgid "Choose a school…"
 msgstr ""
 
 #: blocks/membership-form/render.php:261
-#: inc/class-theme-membership.php:828
+#: inc/class-theme-membership.php:840
 msgid "Grade/class"
 msgstr ""
 
 #: blocks/membership-form/render.php:272
-#: inc/class-theme-membership.php:814
+#: inc/class-theme-membership.php:826
 msgid "Parent or guardian"
 msgstr ""
 
@@ -295,7 +296,7 @@ msgstr ""
 msgid "Buy"
 msgstr ""
 
-#: functions.php:229
+#: functions.php:238
 msgid "Rockaden"
 msgstr ""
 
@@ -314,7 +315,7 @@ msgid "Please fill in your name and a message."
 msgstr ""
 
 #: inc/class-theme-feedback.php:157
-#: inc/class-theme-membership.php:563
+#: inc/class-theme-membership.php:575
 msgid "Enter a valid email address or leave the field empty."
 msgstr ""
 
@@ -342,6 +343,275 @@ msgstr ""
 msgid "From"
 msgstr ""
 
+#: inc/class-theme-info-letter.php:153
+msgid "Heading, e.g. Welcome to the club!"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:179
+msgid "Who the letter is for and what the club offers."
+msgstr ""
+
+#. translators: {fee} is a placeholder tag and must stay as it is.
+#: inc/class-theme-info-letter.php:181
+msgid "Membership costs {fee} per term."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:186
+msgid "Only on paper, e.g. how to sign up on the website."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:206
+msgid "Only in the email, e.g. how to pay now that the application is in."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:413
+#: inc/class-theme-info-letter.php:887
+#: inc/class-theme-membership-settings.php:166
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:426
+#: inc/class-theme-info-letter.php:428
+#: inc/class-theme-info-letter.php:429
+#: inc/class-theme-membership-settings.php:267
+msgid "Info letters"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:427
+msgid "Info letter"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:430
+msgid "New info letter"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:431
+msgid "Edit info letter"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:432
+msgid "Search info letters"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:433
+msgid "No info letters."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:635
+msgid "your school"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:759
+msgid "Tags, test & print"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:775
+msgid "Save the letter first to test or print it."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:782
+msgid "Send test to me"
+msgstr ""
+
+#. translators: %s: email address.
+#: inc/class-theme-info-letter.php:786
+#, php-format
+msgid "Sent to %s, as the email version."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:789
+#: inc/class-theme-info-letter.php:973
+msgid "Print / Save as PDF"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:790
+msgid "Both use the last saved version — save your changes first."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:792
+#: inc/class-theme-info-letter.php:846
+msgid "Duplicate"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:793
+msgid "Makes a draft copy of the last saved version and opens it."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:804
+msgid "Tags"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:805
+msgid "Type { in the text to insert one."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:814
+msgid "The applicant's school; shown with the first school on the list."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:822
+msgid "Change the values"
+msgstr ""
+
+#. translators: %s: title of the letter being copied.
+#: inc/class-theme-info-letter.php:865
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:911
+msgid "Test of an info letter. An applicant gets a line confirming their application above the letter."
+msgstr ""
+
+#. translators: %s: email address.
+#: inc/class-theme-info-letter.php:920
+#, php-format
+msgid "Test sent to %s. You can close this tab."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:921
+msgid "The test could not be sent. Check the site's email setup."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:922
+msgid "Info letter test"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:971
+msgid "Page numbers"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:974
+msgid "This bar is not printed."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:976
+msgid "Tip: make the PDF in Chrome or Edge. In this browser the page numbers may be missing and the browser's own headers may be printed."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:151
+#: inc/class-theme-membership-settings.php:228
+msgid "Membership settings"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:152
+msgid "Settings"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:231
+msgid "Settings saved."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:238
+msgid "Membership form"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:239
+msgid "Settings for the Membership Form block. Requests are always saved under Membership, where editors mark them handled."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:242
+msgid "Recipient email"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:245
+msgid "Where requests are emailed. Leave empty to use the Feedback recipient (Appearance → Rockaden). If both are empty, no notification is sent."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:249
+msgid "Schools"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:252
+msgid "One school per line, offered in the Skolschack dropdown. Leave empty to let people type the school name instead."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:256
+msgid "Identify the member by"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:259
+msgid "Birth date"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:260
+msgid "Full personnummer"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:262
+msgid "Collect only what the member register needs. A personnummer is shown in the admin only, never in the notification email."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:269
+msgid "Sent below the confirmation to someone who applies, in the language they used the site in. A category without its own letter gets the default; with no default either, only the short confirmation is sent. Never a letter in the other language."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:270
+msgid "Write letters"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:274
+msgid "Letters"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:277
+msgid "Only published letters are listed."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:282
+msgid "Letter values"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:289
+msgid "One <code>name = value</code> per line; write <code>{name}</code> in a letter to insert the value. Names use a–z, 0–9 and _. Change a fee or a date here once instead of in every letter. <code>{school}</code> is built in: the applicant's school when it is one from the Schools list, otherwise \"your school\"."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:313
+#: inc/class-theme-membership-settings.php:381
+msgid "Default"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:318
+#: inc/class-theme-membership-settings.php:371
+msgid "Swedish"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:319
+#: inc/class-theme-membership-settings.php:372
+#: inc/class-theme-membership.php:842
+msgid "English"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:339
+msgid "— None —"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:339
+msgid "— Use default —"
+msgstr ""
+
+#. translators: %s: letter title.
+#: inc/class-theme-membership-settings.php:347
+#, php-format
+msgid "%s (not published)"
+msgstr ""
+
+#. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
+#: inc/class-theme-membership-settings.php:385
+#, php-format
+msgid "\"%1$s\" (%2$s) is not published, so it is not sent. Publish it or choose another letter."
+msgstr ""
+
+#. translators: %s: row and language, e.g. "Default · Swedish".
+#: inc/class-theme-membership-settings.php:387
+#, php-format
+msgid "The letter chosen for %s no longer exists. Choose another one."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:407
+msgid "These lines are not used, because they are not \"name = value\" with a name of a–z, 0–9 and _ only:"
+msgstr ""
+
 #: inc/class-theme-membership.php:118
 #: inc/class-theme-membership.php:122
 msgid "Membership requests"
@@ -367,300 +637,310 @@ msgstr ""
 msgid "No requests."
 msgstr ""
 
-#: inc/class-theme-membership.php:214
+#: inc/class-theme-membership.php:228
 msgid "School chess"
 msgstr ""
 
-#: inc/class-theme-membership.php:216
+#: inc/class-theme-membership.php:230
 msgid "Club chess"
 msgstr ""
 
-#: inc/class-theme-membership.php:218
+#: inc/class-theme-membership.php:232
 msgid "Adult member"
 msgstr ""
 
-#: inc/class-theme-membership.php:220
+#: inc/class-theme-membership.php:234
 msgid "Senior (retired)"
 msgstr ""
 
-#: inc/class-theme-membership.php:232
+#: inc/class-theme-membership.php:246
 msgid "Leave"
 msgstr ""
 
-#: inc/class-theme-membership.php:233
+#: inc/class-theme-membership.php:247
 msgid "Application"
 msgstr ""
 
-#: inc/class-theme-membership.php:395
+#: inc/class-theme-membership.php:407
 msgid "Could not save your request. Please try again."
 msgstr ""
 
-#: inc/class-theme-membership.php:495
+#: inc/class-theme-membership.php:507
 msgid "Enter the street address."
 msgstr ""
 
-#: inc/class-theme-membership.php:498
+#: inc/class-theme-membership.php:510
 msgid "The postal code should be five digits, e.g. 123 45."
 msgstr ""
 
-#: inc/class-theme-membership.php:501
+#: inc/class-theme-membership.php:513
 msgid "Enter the city."
 msgstr ""
 
-#: inc/class-theme-membership.php:515
+#: inc/class-theme-membership.php:527
 msgid "Unknown kind of request."
 msgstr ""
 
-#: inc/class-theme-membership.php:518
+#: inc/class-theme-membership.php:530
 msgid "Choose a category."
 msgstr ""
 
-#: inc/class-theme-membership.php:521
+#: inc/class-theme-membership.php:533
 msgid "Enter a first name."
 msgstr ""
 
-#: inc/class-theme-membership.php:524
+#: inc/class-theme-membership.php:536
 msgid "Enter a last name."
 msgstr ""
 
-#: inc/class-theme-membership.php:536
+#: inc/class-theme-membership.php:548
 msgid "Enter the parent's or guardian's name."
 msgstr ""
 
-#: inc/class-theme-membership.php:539
+#: inc/class-theme-membership.php:551
 msgid "Enter a valid email address."
 msgstr ""
 
-#: inc/class-theme-membership.php:544
-#: inc/class-theme-membership.php:566
+#: inc/class-theme-membership.php:556
+#: inc/class-theme-membership.php:578
 msgid "Enter a valid phone number or leave the field empty."
 msgstr ""
 
-#: inc/class-theme-membership.php:560
+#: inc/class-theme-membership.php:572
 msgid "Enter the second parent's or guardian's name."
 msgstr ""
 
-#: inc/class-theme-membership.php:579
+#: inc/class-theme-membership.php:591
 msgid "Choose a school."
 msgstr ""
 
-#: inc/class-theme-membership.php:582
+#: inc/class-theme-membership.php:594
 msgid "Enter the grade or class."
 msgstr ""
 
-#: inc/class-theme-membership.php:660
+#: inc/class-theme-membership.php:672
 msgid "Enter the date of birth."
 msgstr ""
 
-#: inc/class-theme-membership.php:663
+#: inc/class-theme-membership.php:675
 msgid "Write the date of birth as YYYY-MM-DD, YYYYMMDD or YYMMDD."
 msgstr ""
 
-#: inc/class-theme-membership.php:666
-#: inc/class-theme-membership.php:686
+#: inc/class-theme-membership.php:678
+#: inc/class-theme-membership.php:698
 msgid "That date does not exist. Check the year, month and day."
 msgstr ""
 
-#: inc/class-theme-membership.php:680
+#: inc/class-theme-membership.php:692
 msgid "Enter the personal identity number."
 msgstr ""
 
-#: inc/class-theme-membership.php:683
+#: inc/class-theme-membership.php:695
 msgid "Write the personal identity number as YYYYMMDD-NNNN or YYMMDD-NNNN."
 msgstr ""
 
-#: inc/class-theme-membership.php:689
+#: inc/class-theme-membership.php:701
 msgid "That personal identity number does not look right. Check it and try again."
 msgstr ""
 
-#: inc/class-theme-membership.php:810
-#: inc/class-theme-membership.php:1231
+#: inc/class-theme-membership.php:822
+#: inc/class-theme-membership.php:1298
 msgid "Type"
 msgstr ""
 
-#: inc/class-theme-membership.php:817
+#: inc/class-theme-membership.php:829
 msgid "Email (parent or guardian)"
 msgstr ""
 
-#: inc/class-theme-membership.php:821
+#: inc/class-theme-membership.php:833
 msgid "Phone"
 msgstr ""
 
-#: inc/class-theme-membership.php:822
+#: inc/class-theme-membership.php:834
 msgid "Address"
 msgstr ""
 
-#: inc/class-theme-membership.php:823
+#: inc/class-theme-membership.php:835
 msgid "Parent or guardian 2"
 msgstr ""
 
-#: inc/class-theme-membership.php:824
+#: inc/class-theme-membership.php:836
 msgid "Email (parent or guardian 2)"
 msgstr ""
 
-#: inc/class-theme-membership.php:825
+#: inc/class-theme-membership.php:837
 msgid "Phone (parent or guardian 2)"
 msgstr ""
 
-#: inc/class-theme-membership.php:826
+#: inc/class-theme-membership.php:838
 msgid "Address (parent or guardian 2)"
 msgstr ""
 
-#: inc/class-theme-membership.php:830
-#: inc/class-theme-settings.php:428
+#: inc/class-theme-membership.php:842
+#: inc/class-theme-settings.php:462
 msgid "Language"
 msgstr ""
 
-#: inc/class-theme-membership.php:830
-msgid "English"
-msgstr ""
-
-#: inc/class-theme-membership.php:842
+#: inc/class-theme-membership.php:854
 msgid "The form does not verify who sent it. Compare name, date of birth and email with the member register, and confirm with the member (or guardian) using the contact details in the register, not by replying to this email. If anything does not match, or the member does not know about the request, do not remove the member. Mark the request handled anyway."
 msgstr ""
 
-#: inc/class-theme-membership.php:866
+#: inc/class-theme-membership.php:878
 msgid "Note: this person used the site in English. Please reply in English."
 msgstr ""
 
-#: inc/class-theme-membership.php:905
+#: inc/class-theme-membership.php:917
 msgid "Shown in the request in the admin"
 msgstr ""
 
-#: inc/class-theme-membership.php:925
+#: inc/class-theme-membership.php:937
 msgid "New request to leave via the website form."
 msgstr ""
 
-#: inc/class-theme-membership.php:926
+#: inc/class-theme-membership.php:938
 msgid "New application via the website form."
 msgstr ""
 
-#: inc/class-theme-membership.php:936
+#: inc/class-theme-membership.php:948
 msgid "Details from the form"
 msgstr ""
 
-#: inc/class-theme-membership.php:940
+#: inc/class-theme-membership.php:952
 msgid "Check before removing anyone"
 msgstr ""
 
-#: inc/class-theme-membership.php:944
+#: inc/class-theme-membership.php:956
 msgid "Open the request"
 msgstr ""
 
-#: inc/class-theme-membership.php:945
+#: inc/class-theme-membership.php:957
 msgid "Mark it handled once the member register has been updated."
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/class-theme-membership.php:977
+#: inc/class-theme-membership.php:996
 #, php-format
 msgid "We have received your request to leave – %s"
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/class-theme-membership.php:979
+#: inc/class-theme-membership.php:998
 #, php-format
 msgid "Thank you! We have received your request to leave %s."
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/class-theme-membership.php:982
+#: inc/class-theme-membership.php:1001
 #, php-format
 msgid "We have received your application – %s"
 msgstr ""
 
 #. translators: 1: membership category, 2: site name.
-#: inc/class-theme-membership.php:984
+#: inc/class-theme-membership.php:1003
 #, php-format
 msgid "Thank you! We have received your application for %1$s at %2$s."
 msgstr ""
 
-#: inc/class-theme-membership.php:991
+#: inc/class-theme-membership.php:1008
 msgid "We will be in touch once we have handled it."
 msgstr ""
 
-#: inc/class-theme-membership.php:992
+#: inc/class-theme-membership.php:1009
 msgid "This is an automatic message. If you have any questions, just reply to it."
 msgstr ""
 
-#: inc/class-theme-membership.php:1017
-#: inc/class-theme-membership.php:1230
+#: inc/class-theme-membership.php:1061
+#: inc/class-theme-membership.php:1297
 msgid "Request"
 msgstr ""
 
-#: inc/class-theme-membership.php:1025
-#: inc/class-theme-membership.php:1234
+#: inc/class-theme-membership.php:1069
+#: inc/class-theme-membership.php:1301
 msgid "Status"
 msgstr ""
 
-#: inc/class-theme-membership.php:1082
-#: inc/class-theme-membership.php:1236
+#: inc/class-theme-membership.php:1126
+#: inc/class-theme-membership.php:1303
 msgid "Received"
 msgstr ""
 
-#: inc/class-theme-membership.php:1118
-#: inc/class-theme-membership.php:1269
+#: inc/class-theme-membership.php:1136
+msgid "Info letter sent"
+msgstr ""
+
+#. translators: %s: date and time the letter was last saved before it was sent.
+#: inc/class-theme-membership.php:1143
+#, php-format
+msgid "(the version saved %s; edited since)"
+msgstr ""
+
+#: inc/class-theme-membership.php:1147
+msgid "A letter that has since been deleted"
+msgstr ""
+
+#: inc/class-theme-membership.php:1185
+#: inc/class-theme-membership.php:1336
 msgctxt "request status"
 msgid "New"
 msgstr ""
 
-#: inc/class-theme-membership.php:1122
-#: inc/class-theme-membership.php:1301
+#: inc/class-theme-membership.php:1189
+#: inc/class-theme-membership.php:1368
 msgid "Mark as handled"
 msgstr ""
 
-#: inc/class-theme-membership.php:1130
-#: inc/class-theme-membership.php:1267
+#: inc/class-theme-membership.php:1197
+#: inc/class-theme-membership.php:1334
 msgctxt "request status"
 msgid "Handled"
 msgstr ""
 
 #. translators: %s: user display name.
-#: inc/class-theme-membership.php:1135
+#: inc/class-theme-membership.php:1202
 #, php-format
 msgid "by %s"
 msgstr ""
 
-#: inc/class-theme-membership.php:1139
-#: inc/class-theme-membership.php:1301
+#: inc/class-theme-membership.php:1206
+#: inc/class-theme-membership.php:1368
 msgid "Mark as new again"
 msgstr ""
 
-#: inc/class-theme-membership.php:1140
+#: inc/class-theme-membership.php:1207
 msgid "Delete the request (Move to Trash) once it is no longer needed."
 msgstr ""
 
-#: inc/class-theme-membership.php:1152
+#: inc/class-theme-membership.php:1219
 msgid "You are not allowed to change this request."
 msgstr ""
 
-#: inc/class-theme-membership.php:1293
+#: inc/class-theme-membership.php:1360
 msgid "View"
 msgstr ""
 
-#: inc/class-theme-membership.php:1335
+#: inc/class-theme-membership.php:1402
 msgid "All categories"
 msgstr ""
 
-#: inc/class-theme-membership.php:1343
+#: inc/class-theme-membership.php:1410
 msgid "All schools"
 msgstr ""
 
-#: inc/class-theme-membership.php:1364
+#: inc/class-theme-membership.php:1431
 msgid "All statuses"
 msgstr ""
 
-#: inc/class-theme-membership.php:1365
+#: inc/class-theme-membership.php:1432
 msgctxt "request filter"
 msgid "New"
 msgstr ""
 
-#: inc/class-theme-membership.php:1366
+#: inc/class-theme-membership.php:1433
 msgctxt "request filter"
 msgid "Handled"
 msgstr ""
 
-#: inc/class-theme-membership.php:1369
+#: inc/class-theme-membership.php:1436
 msgid "All types"
 msgstr ""
 
@@ -676,75 +956,75 @@ msgstr ""
 msgid "Choose a reaction"
 msgstr ""
 
-#: inc/class-theme-settings.php:427
+#: inc/class-theme-settings.php:461
 msgid "More"
 msgstr ""
 
-#: inc/class-theme-settings.php:429
+#: inc/class-theme-settings.php:463
 msgid "Dark mode"
 msgstr ""
 
-#: inc/class-theme-settings.php:430
+#: inc/class-theme-settings.php:464
 msgid "Documentation"
 msgstr ""
 
-#: inc/class-theme-settings.php:1104
+#: inc/class-theme-settings.php:1130
 msgid "Section menu"
 msgstr ""
 
-#: inc/class-theme-settings.php:1128
+#: inc/class-theme-settings.php:1154
 msgid "This page does not use the “Page (Section Nav)” template, so the sidebar will not show on the front end. Pick that template in the Page panel to display it."
 msgstr ""
 
-#: inc/class-theme-settings.php:1134
+#: inc/class-theme-settings.php:1160
 msgid "This page isn’t part of a section yet. Give it the “Page (Section Nav)” template and add child pages (or make it a child of a section page)."
 msgstr ""
 
-#: inc/class-theme-settings.php:1153
+#: inc/class-theme-settings.php:1179
 msgid "The section parent page is always first."
 msgstr ""
 
-#: inc/class-theme-settings.php:1153
+#: inc/class-theme-settings.php:1179
 msgid "Top"
 msgstr ""
 
-#: inc/class-theme-settings.php:1156
+#: inc/class-theme-settings.php:1182
 msgid "Move up"
 msgstr ""
 
-#: inc/class-theme-settings.php:1157
+#: inc/class-theme-settings.php:1183
 msgid "Move down"
 msgstr ""
 
-#: inc/class-theme-settings.php:1167
+#: inc/class-theme-settings.php:1193
 msgid "Menu label"
 msgstr ""
 
-#: inc/class-theme-settings.php:1172
+#: inc/class-theme-settings.php:1198
 msgid "Hidden"
 msgstr ""
 
-#: inc/class-theme-settings.php:1178
+#: inc/class-theme-settings.php:1204
 msgid "Show in menu"
 msgstr ""
 
-#: inc/class-theme-settings.php:1186
+#: inc/class-theme-settings.php:1212
 msgid "Reorder with ↑/↓, rename inline, or untick “Show in menu” to hide a page. Changes save right away. The parent page is always first."
 msgstr ""
 
-#: inc/class-theme-settings.php:1188
+#: inc/class-theme-settings.php:1214
 msgid "The section menu is managed by users who can edit all pages."
 msgstr ""
 
-#: inc/class-theme-settings.php:1238
+#: inc/class-theme-settings.php:1264
 msgid "Saving…"
 msgstr ""
 
-#: inc/class-theme-settings.php:1239
+#: inc/class-theme-settings.php:1265
 msgid "Saved"
 msgstr ""
 
-#: inc/class-theme-settings.php:1240
+#: inc/class-theme-settings.php:1266
 msgid "Couldn’t save — reload and try again."
 msgstr ""
 
@@ -933,6 +1213,16 @@ msgstr ""
 #: blocks/latest-news/block.json
 msgctxt "block description"
 msgid "Displays the latest news posts as cards with a link to the full archive."
+msgstr ""
+
+#: blocks/letter-section/block.json
+msgctxt "block title"
+msgid "Letter Section"
+msgstr ""
+
+#: blocks/letter-section/block.json
+msgctxt "block description"
+msgid "Content that is only in the printed letter, or only in the email. Used in info letters."
 msgstr ""
 
 #: blocks/membership-form/block.json
