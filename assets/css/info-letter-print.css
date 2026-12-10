@@ -1,0 +1,226 @@
+/*
+ * Print view of an info letter (Rockaden_Theme_Info_Letter::handle_print).
+ *
+ * A standalone page without the theme's styles, so everything the letter's
+ * blocks need is here: column layout, image alignment, spacing. On screen it
+ * shows an A4-ish sheet; in print the toolbar disappears.
+ */
+
+@font-face {
+	font-family: "Geist Sans";
+	src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@page {
+	size: A4;
+	margin: 18mm 18mm 20mm;
+
+	/* Any margin box replaces Chrome's own header and footer rows (date,
+	   title, address), which "Save as PDF" otherwise adds. */
+	@top-center {
+		content: "";
+	}
+
+	@bottom-right {
+		content: counter(page) " / " counter(pages);
+		font: 9pt "Geist Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+		color: #6b7280;
+	}
+}
+
+/* Page numbers switched off in the toolbar: the pages use this named page,
+   whose empty footer box still keeps Chrome's own footer row away. */
+@page plain {
+	@bottom-right {
+		content: "";
+	}
+}
+
+.rc-il-no-numbers .rc-il-page {
+	page: plain;
+}
+
+.rc-il-no-numbers .rc-il-page[data-page]::after {
+	content: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #e5e7eb;
+	color: #111827;
+	font-family: "Geist Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+	font-size: 11pt;
+	line-height: 1.45;
+}
+
+.rc-il-toolbar {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	padding: 10px 16px;
+	background: #111827;
+	color: #f9fafb;
+	font-size: 14px;
+}
+
+.rc-il-toolbar span {
+	color: #9ca3af;
+}
+
+.rc-il-toolbar .rc-il-browser-note {
+	color: #fcd34d;
+}
+
+/*
+ * On screen, one A4 sheet per printed page. info-letter-print.js splits the
+ * letter into these; the padding equals the @page margins, so the content
+ * area is exactly the printed one. The page number mirrors the print footer.
+ */
+.rc-il-page {
+	position: relative;
+	display: flow-root;
+	width: 210mm;
+	min-height: 297mm;
+	margin: 24px auto;
+	padding: 18mm 18mm 20mm;
+	background: #fff;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rc-il-page[data-page]::after {
+	content: attr(data-page);
+	position: absolute;
+	right: 18mm;
+	bottom: 8mm;
+	font-size: 9pt;
+	color: #6b7280;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	margin: 1.2em 0 0.4em;
+	line-height: 1.2;
+	break-after: avoid;
+}
+
+h1 { font-size: 22pt; }
+h2 { font-size: 17pt; }
+h3 { font-size: 13pt; }
+h4 { font-size: 11pt; }
+
+.rc-il-page > :first-child,
+.wp-block-column > :first-child {
+	margin-top: 0;
+}
+
+p,
+ul,
+ol {
+	margin: 0 0 0.8em;
+}
+
+a {
+	color: #2563eb;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+figure {
+	margin: 0 0 0.8em;
+}
+
+.wp-block-image.alignright,
+.alignright {
+	float: right;
+	margin: 0 0 0.8em 1.2em;
+}
+
+.wp-block-image.alignleft,
+.alignleft {
+	float: left;
+	margin: 0 1.2em 0.8em 0;
+}
+
+.wp-block-image.aligncenter,
+.aligncenter {
+	text-align: center;
+}
+
+.has-text-align-center { text-align: center; }
+.has-text-align-right { text-align: right; }
+
+hr,
+.wp-block-separator {
+	border: 0;
+	border-top: 1px solid #d1d5db;
+	margin: 1.2em 0;
+	clear: both;
+}
+
+.wp-block-columns {
+	display: flex;
+	gap: 2em;
+	margin-bottom: 0.8em;
+}
+
+.wp-block-columns.are-vertically-aligned-center,
+.wp-block-column.is-vertically-aligned-center {
+	align-items: center;
+}
+
+.wp-block-column {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+/* A width set in the editor arrives as an inline flex-basis. */
+.wp-block-column[style*="flex-basis"] {
+	flex-grow: 0;
+}
+
+.wp-block-button__link {
+	display: inline-block;
+	padding: 6px 14px;
+	border: 1px solid #2563eb;
+	border-radius: 4px;
+	text-decoration: none;
+}
+
+@media print {
+	body {
+		background: #fff;
+	}
+
+	.rc-il-toolbar {
+		display: none;
+	}
+
+	.rc-il-page {
+		width: auto;
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		box-shadow: none;
+	}
+
+	/* The pages shown on screen are the printed pages. */
+	.rc-il-page + .rc-il-page {
+		break-before: page;
+	}
+
+	/* On paper the number comes from the @page footer. */
+	.rc-il-page[data-page]::after {
+		content: none;
+	}
+}

@@ -93,14 +93,6 @@ class Rockaden_Theme_Settings {
 			// forms). Empty uses the site name. The address stays WordPress's
 			// own (wordpress@<domain>); replies go by Reply-To.
 			'mail_from_name'       => '',
-			// Membership-form block (Rockaden_Theme_Membership). The recipient
-			// falls back to feedback_email when empty. Schools are one per line
-			// and feed the Skolschack dropdown; requests store the school's name
-			// as text, so editing this list never breaks a stored request.
-			'membership_email'     => '',
-			'membership_schools'   => '',
-			// 'birthdate' or 'personnummer': which one the form collects.
-			'membership_id_field'  => 'birthdate',
 			// Emoji reactions under news posts. The list is space-separated;
 			// Rockaden_Theme_Reactions::emojis() parses and validates it.
 			'reactions_enabled'    => true,
@@ -183,11 +175,53 @@ class Rockaden_Theme_Settings {
 		$name   = self::mail_from_name();
 		$filter = static fn (): string => $name;
 		add_filter( 'wp_mail_from_name', $filter, 20 );
+
+		// An HTML mail also gets a plain-text version of itself: some spam
+		// filters score HTML-only mail down, and some mail programs show text.
+		// Set per call, like the name; wp_mail() clears it before each mail.
+		$is_html  = (bool) preg_grep( '#^content-type:\s*text/html#i', $headers );
+		$alt_text = $is_html ? self::html_to_text( $body ) : '';
+		$alt      = static function ( $phpmailer ) use ( $alt_text ): void {
+			$phpmailer->set( 'AltBody', $alt_text );
+		};
+		if ( $is_html ) {
+			add_action( 'phpmailer_init', $alt );
+		}
 		try {
 			return wp_mail( $to, $subject, $body, $headers );
 		} finally {
 			remove_filter( 'wp_mail_from_name', $filter, 20 );
+			remove_action( 'phpmailer_init', $alt );
 		}
+	}
+
+	/**
+	 * A readable plain-text version of an HTML mail: one block per paragraph,
+	 * "- " before list items, and links as "text (address)".
+	 *
+	 * @param string $html Mail body.
+	 */
+	public static function html_to_text( string $html ): string {
+		$text = (string) preg_replace_callback(
+			'#<a\s[^>]*href=(["\'])(.*?)\1[^>]*>(.*?)</a>#is',
+			static function ( array $m ): string {
+				$label   = trim( wp_strip_all_tags( $m[3] ) );
+				$address = (string) preg_replace( '#^mailto:#i', '', html_entity_decode( $m[2] ) );
+				return ( '' === $label || $label === $address ) ? $address : $label . ' (' . $address . ')';
+			},
+			$html
+		);
+		$text = (string) preg_replace( '#<br\s*/?>#i', "\n", $text );
+		$text = (string) preg_replace( '#<hr[^>]*>#i', "\n----------\n", $text );
+		$text = (string) preg_replace( '#<li[^>]*>#i', '- ', $text );
+		$text = (string) preg_replace( '#</(p|h[1-6]|li|ul|ol|div|figure|tr|table)>#i', "$0\n", $text );
+		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$text = (string) preg_replace( '#[ \t]+#', ' ', $text );
+		$text = (string) preg_replace( '#^ +| +$#m', '', $text );
+		$text = (string) preg_replace( "#\n{3,}#", "\n\n", $text );
+		// Keep a list together: no blank line between its items.
+		$text = (string) preg_replace( "#\n\n(?=- )#", "\n", $text );
+		return trim( $text );
 	}
 
 	/**
@@ -526,14 +560,6 @@ class Rockaden_Theme_Settings {
 		$options['feedback_email'] = sanitize_email( wp_unslash( $_POST['feedback_email'] ?? '' ) );
 
 		$options['mail_from_name'] = sanitize_text_field( wp_unslash( $_POST['mail_from_name'] ?? '' ) );
-
-		$options['membership_email']    = sanitize_email( wp_unslash( $_POST['membership_email'] ?? '' ) );
-		$options['membership_schools']  = implode(
-			"\n",
-			Rockaden_Theme_Membership::parse_lines( sanitize_textarea_field( wp_unslash( $_POST['membership_schools'] ?? '' ) ) )
-		);
-		$id_field                       = sanitize_key( wp_unslash( $_POST['membership_id_field'] ?? 'birthdate' ) );
-		$options['membership_id_field'] = 'personnummer' === $id_field ? 'personnummer' : 'birthdate';
 
 		$options['reactions_enabled']  = ! empty( $_POST['reactions_enabled'] );
 		$options['reactions_in_lists'] = ! empty( $_POST['reactions_in_lists'] );
@@ -1444,33 +1470,7 @@ class Rockaden_Theme_Settings {
 
 				<!-- Membership form -->
 				<h2>Membership form</h2>
-				<p class="description">Settings for the Membership Form block. Requests are always saved under <strong>Medlemskap</strong> in the admin menu, where editors mark them handled.</p>
-				<table class="form-table">
-					<tr>
-						<th scope="row">Recipient email</th>
-						<td>
-							<input type="email" name="membership_email" value="<?php echo esc_attr( $options['membership_email'] ); ?>" class="regular-text" placeholder="<?php echo esc_attr( $options['feedback_email'] ?: 'info@example.com' ); ?>" />
-							<p class="description">Leave empty to use the Feedback recipient above. If both are empty, no notification is sent.</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row">Schools</th>
-						<td>
-							<textarea name="membership_schools" rows="6" class="large-text"><?php echo esc_textarea( $options['membership_schools'] ); ?></textarea>
-							<p class="description">One school per line, offered in the Skolschack dropdown. Leave empty to let people type the school name instead.</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row">Identify the member by</th>
-						<td>
-							<fieldset>
-								<label><input type="radio" name="membership_id_field" value="birthdate" <?php checked( $options['membership_id_field'], 'birthdate' ); ?> /> Birth date</label><br />
-								<label><input type="radio" name="membership_id_field" value="personnummer" <?php checked( $options['membership_id_field'], 'personnummer' ); ?> /> Full personnummer</label>
-							</fieldset>
-							<p class="description">Collect only what the member register needs. A personnummer is shown in the admin only, never in the notification email.</p>
-						</td>
-					</tr>
-				</table>
+				<p class="description">The membership form and its info letters are set up under <a href="<?php echo esc_url( Rockaden_Theme_Membership_Settings::url() ); ?>">Membership → Settings</a>.</p>
 
 				<!-- Reactions -->
 				<h2>Reactions</h2>

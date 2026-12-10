@@ -163,8 +163,9 @@ class Rockaden_Theme_Membership {
 			);
 		}
 		// Handled = rc_mr_handled_at is set. There is no separate status field
-		// that could disagree with it.
-		foreach ( [ 'rc_mr_handled_at', 'rc_mr_handled_by' ] as $key ) {
+		// that could disagree with it. rc_mr_letter_id: the info letter sent
+		// with the confirmation, if any (see send_confirmation()).
+		foreach ( [ 'rc_mr_handled_at', 'rc_mr_handled_by', 'rc_mr_letter_id' ] as $key ) {
 			register_post_meta(
 				self::POST_TYPE,
 				$key,
@@ -177,6 +178,19 @@ class Rockaden_Theme_Membership {
 				]
 			);
 		}
+		// The letter's last-modified time when it was sent, so the admin view
+		// can tell whether it has been edited since.
+		register_post_meta(
+			self::POST_TYPE,
+			'rc_mr_letter_version',
+			[
+				'show_in_rest'  => false,
+				'single'        => true,
+				'type'          => 'string',
+				'default'       => '',
+				'auth_callback' => fn () => current_user_can( self::CAPABILITY ),
+			]
+		);
 	}
 
 	/**
@@ -240,8 +254,7 @@ class Rockaden_Theme_Membership {
 	 * @return array<int, string>
 	 */
 	public static function schools(): array {
-		$options = Rockaden_Theme_Settings::get_options();
-		return self::parse_lines( (string) ( $options['membership_schools'] ?? '' ) );
+		return self::parse_lines( (string) Rockaden_Theme_Membership_Settings::get()['schools'] );
 	}
 
 	/**
@@ -275,8 +288,7 @@ class Rockaden_Theme_Membership {
 	 * Whether the form collects a full personnummer instead of a birth date.
 	 */
 	public static function uses_personnummer(): bool {
-		$options = Rockaden_Theme_Settings::get_options();
-		return 'personnummer' === ( $options['membership_id_field'] ?? 'birthdate' );
+		return 'personnummer' === Rockaden_Theme_Membership_Settings::get()['id_field'];
 	}
 
 	/**
@@ -284,10 +296,10 @@ class Rockaden_Theme_Membership {
 	 * the feedback recipient when that is empty. '' turns notifications off.
 	 */
 	private static function recipient(): string {
-		$options = Rockaden_Theme_Settings::get_options();
-		$email   = trim( (string) ( $options['membership_email'] ?? '' ) );
+		$email = trim( (string) Rockaden_Theme_Membership_Settings::get()['email'] );
 		if ( '' === $email ) {
-			$email = trim( (string) ( $options['feedback_email'] ?? '' ) );
+			$theme = Rockaden_Theme_Settings::get_options();
+			$email = trim( (string) ( $theme['feedback_email'] ?? '' ) );
 		}
 		return $email;
 	}
@@ -405,7 +417,7 @@ class Rockaden_Theme_Membership {
 		}
 
 		self::send_notification( $post_id, $data );
-		self::send_confirmation( $data );
+		self::send_confirmation( $post_id, $data );
 
 		return new WP_REST_Response( [ 'ok' => true ] );
 	}
@@ -965,11 +977,18 @@ class Rockaden_Theme_Membership {
 	 * Confirm receipt to the applicant, in the language they used the form in.
 	 *
 	 * Fixed text with nothing the applicant typed in it — no name, no message —
-	 * so the form cannot be used to send someone else arbitrary text.
+	 * so the form cannot be used to send someone else arbitrary text. The info
+	 * letter keeps that rule: its placeholders only take values from settings
+	 * (see Rockaden_Theme_Info_Letter::values()).
 	 *
-	 * @param array<string, string> $data Sanitized record.
+	 * A join request with an info letter set up for its category and language
+	 * gets the letter below the receipt line, as HTML; everything else gets the
+	 * plain-text receipt.
+	 *
+	 * @param int                   $post_id Stored request, to record the letter on.
+	 * @param array<string, string> $data    Sanitized record.
 	 */
-	private static function send_confirmation( array $data ): void {
+	private static function send_confirmation( int $post_id, array $data ): void {
 		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 
 		if ( 'leave' === $data['kind'] ) {
@@ -984,19 +1003,44 @@ class Rockaden_Theme_Membership {
 			$intro = sprintf( __( 'Thank you! We have received your application for %1$s at %2$s.', 'rockaden-theme' ), self::category_label( $data['category'] ), $site );
 		}
 
-		$body = implode(
-			"\n\n",
-			[
-				$intro,
-				__( 'We will be in touch once we have handled it.', 'rockaden-theme' ),
-				__( 'This is an automatic message. If you have any questions, just reply to it.', 'rockaden-theme' ),
-			]
-		);
+		$lines = [
+			$intro,
+			__( 'We will be in touch once we have handled it.', 'rockaden-theme' ),
+			__( 'This is an automatic message. If you have any questions, just reply to it.', 'rockaden-theme' ),
+		];
 
 		$headers   = [];
 		$recipient = self::recipient();
 		if ( '' !== $recipient ) {
 			$headers[] = 'Reply-To: ' . $recipient;
+		}
+
+		$letter = 'join' === $data['kind']
+			? Rockaden_Theme_Info_Letter::resolve( $data['category'], self::$locale )
+			: null;
+
+		if ( null === $letter ) {
+			$body = implode( "\n\n", $lines );
+		} else {
+			$letter_html = Rockaden_Theme_Info_Letter::render(
+				$letter,
+				Rockaden_Theme_Info_Letter::MODE_EMAIL,
+				[
+					'category' => $data['category'],
+					'locale'   => self::$locale,
+					'school'   => $data['school'],
+				]
+			);
+			$body        = Rockaden_Theme_Info_Letter::email_wrapper(
+				'<p style="margin:0 0 4px;font-weight:600;">' . esc_html( $lines[0] ) . '</p>'
+				. '<p style="margin:0 0 20px;">' . esc_html( $lines[1] ) . '</p>'
+				. '<hr style="margin:0 0 20px;border:0;border-top:1px solid #d1d5db;">'
+				. $letter_html
+				. '<p style="margin:24px 0 0;color:#6b7280;font-size:13px;">' . esc_html( $lines[2] ) . '</p>'
+			);
+			$headers[]   = 'Content-Type: text/html; charset=UTF-8';
+			update_post_meta( $post_id, 'rc_mr_letter_id', $letter->ID );
+			update_post_meta( $post_id, 'rc_mr_letter_version', $letter->post_modified );
 		}
 
 		Rockaden_Theme_Settings::send_mail( $data['email'], $subject, $body, $headers );
@@ -1082,6 +1126,29 @@ class Rockaden_Theme_Membership {
 					<th scope="row"><?php esc_html_e( 'Received', 'rockaden-theme' ); ?></th>
 					<td><?php echo esc_html( get_the_date( 'Y-m-d H:i', $post ) ); ?></td>
 				</tr>
+			<?php
+			$letter_id = (int) get_post_meta( $post->ID, 'rc_mr_letter_id', true );
+			if ( $letter_id ) :
+				$letter = get_post( $letter_id );
+				$sent   = (string) get_post_meta( $post->ID, 'rc_mr_letter_version', true );
+				?>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Info letter sent', 'rockaden-theme' ); ?></th>
+					<td>
+						<?php if ( $letter instanceof WP_Post ) : ?>
+							<a href="<?php echo esc_url( (string) get_edit_post_link( $letter ) ); ?>"><?php echo esc_html( get_the_title( $letter ) ); ?></a>
+							<?php if ( $letter->post_modified !== $sent ) : ?>
+								<?php
+								/* translators: %s: date and time the letter was last saved before it was sent. */
+								echo esc_html( sprintf( __( '(the version saved %s; edited since)', 'rockaden-theme' ), mysql2date( 'Y-m-d H:i', $sent ) ) );
+								?>
+							<?php endif; ?>
+						<?php else : ?>
+							<?php esc_html_e( 'A letter that has since been deleted', 'rockaden-theme' ); ?>
+						<?php endif; ?>
+					</td>
+				</tr>
+			<?php endif; ?>
 			</tbody>
 		</table>
 		<?php if ( '' !== trim( $post->post_content ) ) : ?>
