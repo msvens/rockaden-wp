@@ -8,3 +8,4 @@ dist/
 .idea/
 .claude/plans/
 .claude/worktrees/
+.wp-env.override.json
