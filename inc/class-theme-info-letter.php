@@ -44,6 +44,17 @@ class Rockaden_Theme_Info_Letter {
 	private const TAGS_SCRIPT = 'rockaden-letter-tags-editor';
 
 	/**
+	 * Post meta: the letter's language, a locale of Rockaden_Theme_I18n::ALLOWED.
+	 * Decides which value a tag gets in test and print, where there is no
+	 * applicant whose language to go by. Missing means Swedish.
+	 */
+	private const LANGUAGE_META = 'rc_il_locale';
+
+	private const LANGUAGE_NONCE = 'rc_il_language';
+
+	private const DEFAULT_LANGUAGE = 'sv_SE';
+
+	/**
 	 * The blocks a letter may contain. Kept short on purpose: everything here
 	 * has to survive being turned into an email, where there is no style sheet.
 	 */
@@ -101,6 +112,7 @@ class Rockaden_Theme_Info_Letter {
 		add_filter( 'allowed_block_types_all', [ self::class, 'allowed_blocks' ], 10, 2 );
 		add_action( 'enqueue_block_editor_assets', [ self::class, 'enqueue_editor_assets' ] );
 		add_action( 'add_meta_boxes_' . self::POST_TYPE, [ self::class, 'add_meta_boxes' ] );
+		add_action( 'save_post_' . self::POST_TYPE, [ self::class, 'save_language' ] );
 		add_action( 'admin_post_' . self::TEST_ACTION, [ self::class, 'handle_test' ] );
 		add_action( 'admin_post_' . self::PRINT_ACTION, [ self::class, 'handle_print' ] );
 		add_action( 'admin_post_' . self::COPY_ACTION, [ self::class, 'handle_duplicate' ] );
@@ -487,8 +499,9 @@ class Rockaden_Theme_Info_Letter {
 
 			$path = 'assets/js/info-letter-tags.js';
 			wp_enqueue_script( self::TAGS_SCRIPT, get_theme_file_uri( $path ), [ 'wp-hooks', 'wp-element' ], (string) filemtime( get_theme_file_path( $path ) ), true );
+			$post = get_post();
 			$tags = [];
-			foreach ( self::values( self::sample_context() ) as $key => $value ) {
+			foreach ( self::values( self::sample_context( $post instanceof WP_Post ? self::language( $post ) : self::DEFAULT_LANGUAGE ) ) as $key => $value ) {
 				$tags[] = [
 					'key'   => $key,
 					'value' => $value,
@@ -505,26 +518,43 @@ class Rockaden_Theme_Info_Letter {
 	*/
 
 	/**
-	 * The letter for an applicant: the category's own letter in their
-	 * language, else that language's default, else none (the plain receipt is
-	 * sent). Never a letter in the other language.
+	 * The letter for an applicant, in their language: for school chess their
+	 * school's own letter first; then the category's letter; then the default;
+	 * else none (the plain receipt is sent). Never a letter in the other
+	 * language.
 	 *
 	 * @param string $category Membership category slug.
 	 * @param string $locale   One of Rockaden_Theme_I18n::ALLOWED.
+	 * @param string $school   The applicant's school, if any.
 	 */
-	public static function resolve( string $category, string $locale ): ?WP_Post {
-		$letters = Rockaden_Theme_Membership_Settings::get()['letters'];
-		$map     = is_array( $letters ) ? ( $letters[ $locale ] ?? [] ) : [];
-		if ( ! is_array( $map ) ) {
-			return null;
+	public static function resolve( string $category, string $locale, string $school = '' ): ?WP_Post {
+		$settings = Rockaden_Theme_Membership_Settings::get();
+		$letters  = is_array( $settings['letters'] ) ? $settings['letters'] : [];
+		$map      = is_array( $letters[ $locale ] ?? null ) ? $letters[ $locale ] : [];
+		$ids      = [];
+		if ( 'skolschack' === $category && '' !== $school && is_array( $settings['school_letters'] ) ) {
+			$ids[] = (int) ( $settings['school_letters'][ $school ][ $locale ] ?? 0 );
 		}
-		foreach ( [ $category, 'default' ] as $slot ) {
-			$letter = self::published( (int) ( $map[ $slot ] ?? 0 ) );
+		$ids[] = (int) ( $map[ $category ] ?? 0 );
+		$ids[] = (int) ( $map['default'] ?? 0 );
+		foreach ( $ids as $id ) {
+			$letter = self::published( $id );
 			if ( $letter ) {
 				return $letter;
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * A letter's language: a locale of Rockaden_Theme_I18n::ALLOWED.
+	 *
+	 * @param int|WP_Post $letter The letter or its ID.
+	 */
+	public static function language( $letter ): string {
+		$id     = $letter instanceof WP_Post ? $letter->ID : (int) $letter;
+		$locale = (string) get_post_meta( $id, self::LANGUAGE_META, true );
+		return in_array( $locale, Rockaden_Theme_I18n::ALLOWED, true ) ? $locale : self::DEFAULT_LANGUAGE;
 	}
 
 	/**
@@ -564,57 +594,39 @@ class Rockaden_Theme_Info_Letter {
 	*/
 
 	/**
-	 * Parse the site-wide values from settings: one "key = value" per line.
-	 * Keys are lower-case letters, digits and underscores; other lines are
-	 * dropped. The first "=" splits, so a value may itself contain "=".
+	 * Whether a tag name can be used: a–z, 0–9 and _ only.
 	 *
-	 * @param string $text Raw textarea value.
-	 * @return array<string, string>
+	 * @param string $name Tag name, without braces.
 	 */
-	public static function parse_values( string $text ): array {
-		$values = [];
-		foreach ( Rockaden_Theme_Membership::parse_lines( $text ) as $line ) {
-			$pair = self::parse_value_line( $line );
-			if ( $pair ) {
-				$values[ $pair[0] ] = $pair[1];
-			}
-		}
-		return $values;
+	private static function valid_tag_name( string $name ): bool {
+		return 1 === preg_match( '/^[a-z0-9_]+$/', $name );
 	}
 
 	/**
-	 * The lines of the values text that parse_values() cannot use, so the
-	 * settings page can point them out instead of ignoring them silently.
+	 * The names of tags that values() skips, so the settings page can point
+	 * them out instead of ignoring them silently: a name it cannot use, one
+	 * an earlier row already has, or the built-in "school".
 	 *
-	 * @param string $text The values setting.
+	 * @param array<int|string, mixed> $tags Saved tags.
 	 * @return array<int, string>
 	 */
-	public static function invalid_value_lines( string $text ): array {
-		return array_values(
-			array_filter(
-				Rockaden_Theme_Membership::parse_lines( $text ),
-				static fn ( string $line ): bool => null === self::parse_value_line( $line )
-			)
-		);
-	}
-
-	/**
-	 * One "name = value" line as [name, value], or null when it is not one.
-	 *
-	 * @param string $line A trimmed line.
-	 * @return array{0: string, 1: string}|null
-	 */
-	private static function parse_value_line( string $line ): ?array {
-		$parts = explode( '=', $line, 2 );
-		if ( 2 !== count( $parts ) ) {
-			return null;
+	public static function unused_tags( array $tags ): array {
+		$seen   = [ 'school' => true ];
+		$unused = [];
+		foreach ( $tags as $tag ) {
+			$name = is_array( $tag ) ? (string) ( $tag['name'] ?? '' ) : '';
+			if ( ! self::valid_tag_name( $name ) || isset( $seen[ $name ] ) ) {
+				$unused[] = $name;
+			}
+			$seen[ $name ] = true;
 		}
-		$key = strtolower( trim( $parts[0] ) );
-		return preg_match( '/^[a-z0-9_]+$/', $key ) ? [ $key, trim( $parts[1] ) ] : null;
+		return $unused;
 	}
 
 	/**
-	 * The values placeholders are filled with, as plain text.
+	 * The values placeholders are filled with, as plain text, in the
+	 * context's language: a tag's English value in English, or its Swedish
+	 * one when the English is empty.
 	 *
 	 * {school} is the applicant's school only when it is one of the schools in
 	 * the settings list. Anything typed freely is replaced by a neutral phrase,
@@ -627,12 +639,25 @@ class Rockaden_Theme_Info_Letter {
 	 * @return array<string, string>
 	 */
 	public static function values( array $context ): array {
-		$values = self::parse_values( (string) Rockaden_Theme_Membership_Settings::get()['letter_values'] );
+		$english = 'en_US' === ( $context['locale'] ?? '' );
+		$tags    = Rockaden_Theme_Membership_Settings::get()['tags'];
+		$skip    = array_flip( self::unused_tags( is_array( $tags ) ? $tags : [] ) );
+		$values  = [];
+		foreach ( is_array( $tags ) ? $tags : [] as $tag ) {
+			$name = is_array( $tag ) ? (string) ( $tag['name'] ?? '' ) : '';
+			if ( '' === $name || isset( $skip[ $name ] ) || isset( $values[ $name ] ) ) {
+				continue;
+			}
+			$en              = (string) ( $tag['en'] ?? '' );
+			$values[ $name ] = $english && '' !== $en ? $en : (string) ( $tag['sv'] ?? '' );
+		}
 
+		// Written out rather than translated: gettext follows the request's
+		// language (the admin's, in a print), while this follows the letter's.
 		$school           = (string) ( $context['school'] ?? '' );
 		$values['school'] = in_array( $school, Rockaden_Theme_Membership::schools(), true )
 			? $school
-			: __( 'your school', 'rockaden-theme' );
+			: ( $english ? 'your school' : 'din skola' );
 
 		/**
 		 * Filters the placeholder values of an info letter.
@@ -770,7 +795,20 @@ class Rockaden_Theme_Info_Letter {
 	 * @param WP_Post $post The letter.
 	 */
 	public static function render_tools_box( WP_Post $post ): void {
-		self::render_tag_list();
+		$language = self::language( $post );
+		wp_nonce_field( self::LANGUAGE_NONCE, self::LANGUAGE_NONCE );
+		?>
+		<p>
+			<label for="rc-il-language"><strong><?php esc_html_e( 'Language', 'rockaden-theme' ); ?></strong></label><br>
+			<select id="rc-il-language" name="rc_il_locale">
+				<option value="sv_SE" <?php selected( $language, 'sv_SE' ); ?>><?php esc_html_e( 'Swedish', 'rockaden-theme' ); ?></option>
+				<option value="en_US" <?php selected( $language, 'en_US' ); ?>><?php esc_html_e( 'English', 'rockaden-theme' ); ?></option>
+			</select>
+		</p>
+		<p class="description"><?php esc_html_e( 'Decides which value each tag gets, and in which column of the membership settings the letter can be chosen. The list below follows after saving and reloading.', 'rockaden-theme' ); ?></p>
+		<hr>
+		<?php
+		self::render_tag_list( $language );
 		if ( 'auto-draft' === $post->post_status ) {
 			echo '<p>' . esc_html__( 'Save the letter first to test or print it.', 'rockaden-theme' ) . '</p>';
 			return;
@@ -795,11 +833,32 @@ class Rockaden_Theme_Info_Letter {
 	}
 
 	/**
+	 * Store the language chosen in the side box. The block editor posts meta
+	 * boxes in a request of their own after saving the post; this runs then.
+	 *
+	 * @param int $post_id The letter.
+	 */
+	public static function save_language( int $post_id ): void {
+		if ( ! isset( $_POST[ self::LANGUAGE_NONCE ], $_POST['rc_il_locale'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::LANGUAGE_NONCE ] ) ), self::LANGUAGE_NONCE )
+			|| ! current_user_can( 'edit_post', $post_id )
+		) {
+			return;
+		}
+		$locale = sanitize_text_field( wp_unslash( $_POST['rc_il_locale'] ) );
+		if ( in_array( $locale, Rockaden_Theme_I18n::ALLOWED, true ) ) {
+			update_post_meta( $post_id, self::LANGUAGE_META, $locale );
+		}
+	}
+
+	/**
 	 * The tags a letter can use, with what they become, so nobody has to
 	 * look them up in the guide. Typing "{" in the text offers the same list.
+	 *
+	 * @param string $language The letter's language.
 	 */
-	private static function render_tag_list(): void {
-		$values = self::values( self::sample_context() );
+	private static function render_tag_list( string $language ): void {
+		$values = self::values( self::sample_context( $language ) );
 		?>
 		<p><strong><?php esc_html_e( 'Tags', 'rockaden-theme' ); ?></strong></p>
 		<p class="description"><?php esc_html_e( 'Type { in the text to insert one.', 'rockaden-theme' ); ?></p>
@@ -871,6 +930,7 @@ class Rockaden_Theme_Info_Letter {
 		if ( is_wp_error( $copy ) ) {
 			wp_die( esc_html( $copy->get_error_message() ) );
 		}
+		update_post_meta( $copy, self::LANGUAGE_META, self::language( $letter ) );
 		wp_safe_redirect( (string) get_edit_post_link( $copy, 'raw' ) );
 		exit;
 	}
@@ -890,13 +950,18 @@ class Rockaden_Theme_Info_Letter {
 	}
 
 	/**
-	 * Sample values for a test send or a print: the first school in the list.
+	 * Sample values for a test send or a print: the first school in the list,
+	 * in the letter's language.
 	 *
-	 * @return array{school: string}
+	 * @param string $language The letter's language.
+	 * @return array{school: string, locale: string}
 	 */
-	private static function sample_context(): array {
+	private static function sample_context( string $language ): array {
 		$schools = Rockaden_Theme_Membership::schools();
-		return [ 'school' => $schools[0] ?? '' ];
+		return [
+			'school' => $schools[0] ?? '',
+			'locale' => $language,
+		];
 	}
 
 	/**
@@ -910,7 +975,7 @@ class Rockaden_Theme_Info_Letter {
 		$note = '<p style="margin:0 0 20px;padding:8px 12px;background:#fef3c7;border-left:4px solid #d97706;">'
 			. esc_html__( 'Test of an info letter. An applicant gets a line confirming their application above the letter.', 'rockaden-theme' )
 			. '</p>';
-		$body = self::email_wrapper( $note . self::render( $letter, self::MODE_EMAIL, self::sample_context() ) );
+		$body = self::email_wrapper( $note . self::render( $letter, self::MODE_EMAIL, self::sample_context( self::language( $letter ) ) ) );
 
 		$subject = '[Test] ' . wp_specialchars_decode( get_the_title( $letter ), ENT_QUOTES );
 		$sent    = Rockaden_Theme_Settings::send_mail( $user->user_email, $subject, $body, [ 'Content-Type: text/html; charset=UTF-8' ] );
@@ -931,7 +996,14 @@ class Rockaden_Theme_Info_Letter {
 		$letter  = self::letter_or_die( isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0 );
 		$schools = Rockaden_Theme_Membership::schools();
 		$school  = isset( $_GET['school'] ) ? sanitize_text_field( wp_unslash( $_GET['school'] ) ) : ( $schools[0] ?? '' );
-		$body    = self::render( $letter, self::MODE_PRINT, [ 'school' => $school ] );
+		$body    = self::render(
+			$letter,
+			self::MODE_PRINT,
+			[
+				'school' => $school,
+				'locale' => self::language( $letter ),
+			]
+		);
 		// On unless switched off; the form sends 0, then 1 if ticked, and the last wins.
 		$numbers = ! isset( $_GET['numbers'] ) || '1' === $_GET['numbers'];
 

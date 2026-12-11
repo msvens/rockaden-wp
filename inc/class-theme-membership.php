@@ -1016,7 +1016,7 @@ class Rockaden_Theme_Membership {
 		}
 
 		$letter = 'join' === $data['kind']
-			? Rockaden_Theme_Info_Letter::resolve( $data['category'], self::$locale )
+			? Rockaden_Theme_Info_Letter::resolve( $data['category'], self::$locale, $data['school'] )
 			: null;
 
 		if ( null === $letter ) {
