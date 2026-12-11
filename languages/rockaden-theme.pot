@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T12:46:26+00:00\n"
+"POT-Creation-Date: 2026-12-11T10:47:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rockaden-theme\n"
@@ -178,7 +178,7 @@ msgstr ""
 #: blocks/membership-form/render.php:236
 #: blocks/membership-form/render.php:240
 #: blocks/membership-form/render.php:252
-#: inc/class-theme-info-letter.php:960
+#: inc/class-theme-info-letter.php:1032
 #: inc/class-theme-membership.php:839
 msgid "School"
 msgstr ""
@@ -343,273 +343,331 @@ msgstr ""
 msgid "From"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:153
+#: inc/class-theme-info-letter.php:165
 msgid "Heading, e.g. Welcome to the club!"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:179
+#: inc/class-theme-info-letter.php:191
 msgid "Who the letter is for and what the club offers."
 msgstr ""
 
 #. translators: {fee} is a placeholder tag and must stay as it is.
-#: inc/class-theme-info-letter.php:181
+#: inc/class-theme-info-letter.php:193
 msgid "Membership costs {fee} per term."
 msgstr ""
 
-#: inc/class-theme-info-letter.php:186
+#: inc/class-theme-info-letter.php:198
 msgid "Only on paper, e.g. how to sign up on the website."
 msgstr ""
 
-#: inc/class-theme-info-letter.php:206
+#: inc/class-theme-info-letter.php:218
 msgid "Only in the email, e.g. how to pay now that the application is in."
 msgstr ""
 
-#: inc/class-theme-info-letter.php:413
-#: inc/class-theme-info-letter.php:887
-#: inc/class-theme-membership-settings.php:166
+#: inc/class-theme-info-letter.php:425
+#: inc/class-theme-info-letter.php:947
+#: inc/class-theme-membership-settings.php:212
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: inc/class-theme-info-letter.php:426
-#: inc/class-theme-info-letter.php:428
-#: inc/class-theme-info-letter.php:429
-#: inc/class-theme-membership-settings.php:267
+#: inc/class-theme-info-letter.php:438
+#: inc/class-theme-info-letter.php:440
+#: inc/class-theme-info-letter.php:441
+#: inc/class-theme-membership-settings.php:339
 msgid "Info letters"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:427
+#: inc/class-theme-info-letter.php:439
 msgid "Info letter"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:430
+#: inc/class-theme-info-letter.php:442
 msgid "New info letter"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:431
+#: inc/class-theme-info-letter.php:443
 msgid "Edit info letter"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:432
+#: inc/class-theme-info-letter.php:444
 msgid "Search info letters"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:433
+#: inc/class-theme-info-letter.php:445
 msgid "No info letters."
 msgstr ""
 
-#: inc/class-theme-info-letter.php:635
-msgid "your school"
-msgstr ""
-
-#: inc/class-theme-info-letter.php:759
+#: inc/class-theme-info-letter.php:784
 msgid "Tags, test & print"
 msgstr ""
 
-#: inc/class-theme-info-letter.php:775
-msgid "Save the letter first to test or print it."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:782
-msgid "Send test to me"
-msgstr ""
-
-#. translators: %s: email address.
-#: inc/class-theme-info-letter.php:786
-#, php-format
-msgid "Sent to %s, as the email version."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:789
-#: inc/class-theme-info-letter.php:973
-msgid "Print / Save as PDF"
-msgstr ""
-
-#: inc/class-theme-info-letter.php:790
-msgid "Both use the last saved version — save your changes first."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:792
-#: inc/class-theme-info-letter.php:846
-msgid "Duplicate"
-msgstr ""
-
-#: inc/class-theme-info-letter.php:793
-msgid "Makes a draft copy of the last saved version and opens it."
+#: inc/class-theme-info-letter.php:802
+#: inc/class-theme-membership.php:842
+#: inc/class-theme-settings.php:462
+msgid "Language"
 msgstr ""
 
 #: inc/class-theme-info-letter.php:804
-msgid "Tags"
-msgstr ""
-
-#: inc/class-theme-info-letter.php:805
-msgid "Type { in the text to insert one."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:814
-msgid "The applicant's school; shown with the first school on the list."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:822
-msgid "Change the values"
-msgstr ""
-
-#. translators: %s: title of the letter being copied.
-#: inc/class-theme-info-letter.php:865
-#, php-format
-msgid "%s (copy)"
-msgstr ""
-
-#: inc/class-theme-info-letter.php:911
-msgid "Test of an info letter. An applicant gets a line confirming their application above the letter."
-msgstr ""
-
-#. translators: %s: email address.
-#: inc/class-theme-info-letter.php:920
-#, php-format
-msgid "Test sent to %s. You can close this tab."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:921
-msgid "The test could not be sent. Check the site's email setup."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:922
-msgid "Info letter test"
-msgstr ""
-
-#: inc/class-theme-info-letter.php:971
-msgid "Page numbers"
-msgstr ""
-
-#: inc/class-theme-info-letter.php:974
-msgid "This bar is not printed."
-msgstr ""
-
-#: inc/class-theme-info-letter.php:976
-msgid "Tip: make the PDF in Chrome or Edge. In this browser the page numbers may be missing and the browser's own headers may be printed."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:151
-#: inc/class-theme-membership-settings.php:228
-msgid "Membership settings"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:152
-msgid "Settings"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:231
-msgid "Settings saved."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:238
-msgid "Membership form"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:239
-msgid "Settings for the Membership Form block. Requests are always saved under Membership, where editors mark them handled."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:242
-msgid "Recipient email"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:245
-msgid "Where requests are emailed. Leave empty to use the Feedback recipient (Appearance → Rockaden). If both are empty, no notification is sent."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:249
-msgid "Schools"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:252
-msgid "One school per line, offered in the Skolschack dropdown. Leave empty to let people type the school name instead."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:256
-msgid "Identify the member by"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:259
-msgid "Birth date"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:260
-msgid "Full personnummer"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:262
-msgid "Collect only what the member register needs. A personnummer is shown in the admin only, never in the notification email."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:269
-msgid "Sent below the confirmation to someone who applies, in the language they used the site in. A category without its own letter gets the default; with no default either, only the short confirmation is sent. Never a letter in the other language."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:270
-msgid "Write letters"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:274
-msgid "Letters"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:277
-msgid "Only published letters are listed."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:282
-msgid "Letter values"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:289
-msgid "One <code>name = value</code> per line; write <code>{name}</code> in a letter to insert the value. Names use a–z, 0–9 and _. Change a fee or a date here once instead of in every letter. <code>{school}</code> is built in: the applicant's school when it is one from the Schools list, otherwise \"your school\"."
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:313
-#: inc/class-theme-membership-settings.php:381
-msgid "Default"
-msgstr ""
-
-#: inc/class-theme-membership-settings.php:318
-#: inc/class-theme-membership-settings.php:371
+#: inc/class-theme-membership-settings.php:383
+#: inc/class-theme-membership-settings.php:577
+#: inc/class-theme-membership-settings.php:605
 msgid "Swedish"
 msgstr ""
 
-#: inc/class-theme-membership-settings.php:319
-#: inc/class-theme-membership-settings.php:372
+#: inc/class-theme-info-letter.php:805
+#: inc/class-theme-membership-settings.php:384
+#: inc/class-theme-membership-settings.php:578
+#: inc/class-theme-membership-settings.php:606
 #: inc/class-theme-membership.php:842
 msgid "English"
 msgstr ""
 
-#: inc/class-theme-membership-settings.php:339
+#: inc/class-theme-info-letter.php:808
+msgid "Decides which value each tag gets, and in which column of the membership settings the letter can be chosen. The list below follows after saving and reloading."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:813
+msgid "Save the letter first to test or print it."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:820
+msgid "Send test to me"
+msgstr ""
+
+#. translators: %s: email address.
+#: inc/class-theme-info-letter.php:824
+#, php-format
+msgid "Sent to %s, as the email version."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:827
+#: inc/class-theme-info-letter.php:1045
+msgid "Print / Save as PDF"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:828
+msgid "Both use the last saved version — save your changes first."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:830
+#: inc/class-theme-info-letter.php:905
+msgid "Duplicate"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:831
+msgid "Makes a draft copy of the last saved version and opens it."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:863
+#: inc/class-theme-membership-settings.php:354
+msgid "Tags"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:864
+msgid "Type { in the text to insert one."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:873
+msgid "The applicant's school; shown with the first school on the list."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:881
+msgid "Change the values"
+msgstr ""
+
+#. translators: %s: title of the letter being copied.
+#: inc/class-theme-info-letter.php:924
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:976
+msgid "Test of an info letter. An applicant gets a line confirming their application above the letter."
+msgstr ""
+
+#. translators: %s: email address.
+#: inc/class-theme-info-letter.php:985
+#, php-format
+msgid "Test sent to %s. You can close this tab."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:986
+msgid "The test could not be sent. Check the site's email setup."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:987
+msgid "Info letter test"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:1043
+msgid "Page numbers"
+msgstr ""
+
+#: inc/class-theme-info-letter.php:1046
+msgid "This bar is not printed."
+msgstr ""
+
+#: inc/class-theme-info-letter.php:1048
+msgid "Tip: make the PDF in Chrome or Edge. In this browser the page numbers may be missing and the browser's own headers may be printed."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:184
+#: inc/class-theme-membership-settings.php:300
+msgid "Membership settings"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:185
+msgid "Settings"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:303
+msgid "Settings saved."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:310
+msgid "Membership form"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:311
+msgid "Settings for the Membership Form block. Requests are always saved under Membership, where editors mark them handled."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:314
+msgid "Recipient email"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:317
+msgid "Where requests are emailed. Leave empty to use the Feedback recipient (Appearance → Rockaden). If both are empty, no notification is sent."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:321
+msgid "Schools"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:324
+msgid "One school per line, offered in the Skolschack dropdown. Leave empty to let people type the school name instead."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:328
+msgid "Identify the member by"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:331
+msgid "Birth date"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:332
+msgid "Full personnummer"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:334
+msgid "Collect only what the member register needs. A personnummer is shown in the admin only, never in the notification email."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:341
+msgid "Sent below the confirmation to someone who applies, in the language they used the site in. A category without its own letter gets the default; with no default either, only the short confirmation is sent. Never a letter in the other language."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:342
+msgid "Write letters"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:346
+msgid "Letters"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:349
+msgid "Only published letters are listed."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:361
+msgid "Write <code>{name}</code> in a letter to insert the value: in a Swedish letter the Swedish one, in an English letter the English one, or the Swedish one when that is empty. Names use a–z, 0–9 and _. Change a fee or a date here once instead of in every letter. <code>{school}</code> is built in: the applicant's school when it is one from the Schools list, otherwise \"your school\"."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:417
+msgid "Default"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:421
 msgid "— None —"
 msgstr ""
 
-#: inc/class-theme-membership-settings.php:339
+#: inc/class-theme-membership-settings.php:431
 msgid "— Use default —"
 msgstr ""
 
-#. translators: %s: letter title.
-#: inc/class-theme-membership-settings.php:347
+#. translators: %s: the Skolschack category's name.
+#: inc/class-theme-membership-settings.php:443
 #, php-format
-msgid "%s (not published)"
+msgid "— Use %s —"
 msgstr ""
 
-#. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
-#: inc/class-theme-membership-settings.php:385
+#. translators: %s: the Skolschack category's name.
+#: inc/class-theme-membership-settings.php:482
 #, php-format
-msgid "\"%1$s\" (%2$s) is not published, so it is not sent. Publish it or choose another letter."
+msgid "%s, per school"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:484
+msgid "Only for a school that needs a letter of its own."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:492
+msgid "Not on the Schools list"
+msgstr ""
+
+#. translators: %s: school name.
+#: inc/class-theme-membership-settings.php:538
+#, php-format
+msgid "%s is not on the Schools list, so its letters are never sent. Was it renamed? Choose them again for the new name, then set this row to none."
 msgstr ""
 
 #. translators: %s: row and language, e.g. "Default · Swedish".
-#: inc/class-theme-membership-settings.php:387
+#: inc/class-theme-membership-settings.php:547
 #, php-format
 msgid "The letter chosen for %s no longer exists. Choose another one."
 msgstr ""
 
-#: inc/class-theme-membership-settings.php:407
-msgid "These lines are not used, because they are not \"name = value\" with a name of a–z, 0–9 and _ only:"
+#. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
+#: inc/class-theme-membership-settings.php:550
+#, php-format
+msgid "\"%1$s\" (%2$s) is not published, so it is not sent. Publish it or choose another letter."
+msgstr ""
+
+#. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
+#: inc/class-theme-membership-settings.php:553
+#, php-format
+msgid "\"%1$s\" (%2$s) is a letter in the other language: its tags would get the wrong values. Choose another letter, or change its language in the letter's settings."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:576
+#: inc/class-theme-membership-settings.php:604
+msgid "Tag"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:589
+msgid "Add tag"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:605
+#: inc/class-theme-membership-settings.php:606
+msgid "New tag"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:606
+msgid "Same as Swedish"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:607
+msgid "Remove tag"
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:625
+msgid "These tags are not used. A name may only have a–z, 0–9 and _, and each name can be used once; school is built in."
+msgstr ""
+
+#: inc/class-theme-membership-settings.php:628
+msgid "(no name)"
 msgstr ""
 
 #: inc/class-theme-membership.php:118
@@ -774,11 +832,6 @@ msgstr ""
 
 #: inc/class-theme-membership.php:838
 msgid "Address (parent or guardian 2)"
-msgstr ""
-
-#: inc/class-theme-membership.php:842
-#: inc/class-theme-settings.php:462
-msgid "Language"
 msgstr ""
 
 #: inc/class-theme-membership.php:854

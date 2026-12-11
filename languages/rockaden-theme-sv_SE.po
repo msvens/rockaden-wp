@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Rockaden Theme\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/rockaden-wp\n"
-"POT-Creation-Date: 2026-12-10T12:40:58+00:00\n"
+"POT-Creation-Date: 2026-12-11T10:47:21+00:00\n"
 "PO-Revision-Date: 2026-05-26\n"
 "Language: sv_SE\n"
 "MIME-Version: 1.0\n"
@@ -173,7 +173,7 @@ msgid "YYYY-MM-DD"
 msgstr "ÅÅÅÅ-MM-DD"
 
 #: blocks/membership-form/render.php:236 blocks/membership-form/render.php:240
-#: blocks/membership-form/render.php:252 inc/class-theme-info-letter.php:960
+#: blocks/membership-form/render.php:252 inc/class-theme-info-letter.php:1032
 #: inc/class-theme-membership.php:839
 msgid "School"
 msgstr "Skola"
@@ -348,120 +348,147 @@ msgstr "Avsändare"
 msgid "From"
 msgstr "Från"
 
-#: inc/class-theme-info-letter.php:153
+#: inc/class-theme-info-letter.php:165
 msgid "Heading, e.g. Welcome to the club!"
 msgstr "Rubrik, t.ex. Välkommen till klubben!"
 
-#: inc/class-theme-info-letter.php:179
+#: inc/class-theme-info-letter.php:191
 msgid "Who the letter is for and what the club offers."
 msgstr "Vem brevet är till och vad klubben erbjuder."
 
 #. translators: {fee} is a placeholder tag and must stay as it is.
-#: inc/class-theme-info-letter.php:181
+#: inc/class-theme-info-letter.php:193
 msgid "Membership costs {fee} per term."
 msgstr "Medlemskap kostar {fee} per termin."
 
-#: inc/class-theme-info-letter.php:186
+#: inc/class-theme-info-letter.php:198
 msgid "Only on paper, e.g. how to sign up on the website."
 msgstr "Bara på papper, t.ex. hur man anmäler sig på webbplatsen."
 
-#: inc/class-theme-info-letter.php:206
+#: inc/class-theme-info-letter.php:218
 msgid "Only in the email, e.g. how to pay now that the application is in."
 msgstr "Bara i e-posten, t.ex. hur man betalar nu när anmälan är inskickad."
 
-#: inc/class-theme-info-letter.php:413 inc/class-theme-info-letter.php:887
-#: inc/class-theme-membership-settings.php:166
+#: inc/class-theme-info-letter.php:425 inc/class-theme-info-letter.php:947
+#: inc/class-theme-membership-settings.php:212
 msgid "You are not allowed to do that."
 msgstr "Du har inte behörighet att göra det."
 
-#: inc/class-theme-info-letter.php:426 inc/class-theme-info-letter.php:428
-#: inc/class-theme-info-letter.php:429
-#: inc/class-theme-membership-settings.php:267
+#: inc/class-theme-info-letter.php:438 inc/class-theme-info-letter.php:440
+#: inc/class-theme-info-letter.php:441
+#: inc/class-theme-membership-settings.php:339
 msgid "Info letters"
 msgstr "Infobrev"
 
-#: inc/class-theme-info-letter.php:427
+#: inc/class-theme-info-letter.php:439
 msgid "Info letter"
 msgstr "Infobrev"
 
-#: inc/class-theme-info-letter.php:430
+#: inc/class-theme-info-letter.php:442
 msgid "New info letter"
 msgstr "Nytt infobrev"
 
-#: inc/class-theme-info-letter.php:431
+#: inc/class-theme-info-letter.php:443
 msgid "Edit info letter"
 msgstr "Redigera infobrev"
 
-#: inc/class-theme-info-letter.php:432
+#: inc/class-theme-info-letter.php:444
 msgid "Search info letters"
 msgstr "Sök infobrev"
 
-#: inc/class-theme-info-letter.php:433
+#: inc/class-theme-info-letter.php:445
 msgid "No info letters."
 msgstr "Inga infobrev."
 
-#: inc/class-theme-info-letter.php:635
-msgid "your school"
-msgstr "din skola"
-
-#: inc/class-theme-info-letter.php:759
+#: inc/class-theme-info-letter.php:784
 msgid "Tags, test & print"
 msgstr "Taggar, test och utskrift"
 
-#: inc/class-theme-info-letter.php:775
+#: inc/class-theme-info-letter.php:802 inc/class-theme-membership.php:842
+#: inc/class-theme-settings.php:462
+msgid "Language"
+msgstr "Språk"
+
+#: inc/class-theme-info-letter.php:804
+#: inc/class-theme-membership-settings.php:383
+#: inc/class-theme-membership-settings.php:577
+#: inc/class-theme-membership-settings.php:605
+msgid "Swedish"
+msgstr "Svenska"
+
+#: inc/class-theme-info-letter.php:805
+#: inc/class-theme-membership-settings.php:384
+#: inc/class-theme-membership-settings.php:578
+#: inc/class-theme-membership-settings.php:606
+#: inc/class-theme-membership.php:842
+msgid "English"
+msgstr "Engelska"
+
+#: inc/class-theme-info-letter.php:808
+msgid ""
+"Decides which value each tag gets, and in which column of the membership "
+"settings the letter can be chosen. The list below follows after saving and "
+"reloading."
+msgstr ""
+"Avgör vilket värde varje tagg får, och i vilken kolumn i "
+"medlemsinställningarna brevet kan väljas. Listan nedan uppdateras när du har "
+"sparat och laddat om sidan."
+
+#: inc/class-theme-info-letter.php:813
 msgid "Save the letter first to test or print it."
 msgstr "Spara brevet först för att kunna testa eller skriva ut det."
 
-#: inc/class-theme-info-letter.php:782
+#: inc/class-theme-info-letter.php:820
 msgid "Send test to me"
 msgstr "Skicka test till mig"
 
 #. translators: %s: email address.
-#: inc/class-theme-info-letter.php:786
+#: inc/class-theme-info-letter.php:824
 #, php-format
 msgid "Sent to %s, as the email version."
 msgstr "Skickas till %s, som mejlversionen."
 
-#: inc/class-theme-info-letter.php:789 inc/class-theme-info-letter.php:973
+#: inc/class-theme-info-letter.php:827 inc/class-theme-info-letter.php:1045
 msgid "Print / Save as PDF"
 msgstr "Skriv ut / Spara som PDF"
 
-#: inc/class-theme-info-letter.php:790
+#: inc/class-theme-info-letter.php:828
 msgid "Both use the last saved version — save your changes first."
 msgstr ""
 "Båda använder den senast sparade versionen – spara dina ändringar först."
 
-#: inc/class-theme-info-letter.php:792 inc/class-theme-info-letter.php:846
+#: inc/class-theme-info-letter.php:830 inc/class-theme-info-letter.php:905
 msgid "Duplicate"
 msgstr "Duplicera"
 
-#: inc/class-theme-info-letter.php:793
+#: inc/class-theme-info-letter.php:831
 msgid "Makes a draft copy of the last saved version and opens it."
 msgstr "Gör en utkastkopia av den senast sparade versionen och öppnar den."
 
-#: inc/class-theme-info-letter.php:804
+#: inc/class-theme-info-letter.php:863
+#: inc/class-theme-membership-settings.php:354
 msgid "Tags"
 msgstr "Taggar"
 
-#: inc/class-theme-info-letter.php:805
+#: inc/class-theme-info-letter.php:864
 msgid "Type { in the text to insert one."
 msgstr "Skriv { i texten för att infoga en."
 
-#: inc/class-theme-info-letter.php:814
+#: inc/class-theme-info-letter.php:873
 msgid "The applicant's school; shown with the first school on the list."
 msgstr "Den sökandes skola; visas här med första skolan i listan."
 
-#: inc/class-theme-info-letter.php:822
+#: inc/class-theme-info-letter.php:881
 msgid "Change the values"
 msgstr "Ändra värdena"
 
 #. translators: %s: title of the letter being copied.
-#: inc/class-theme-info-letter.php:865
+#: inc/class-theme-info-letter.php:924
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (kopia)"
 
-#: inc/class-theme-info-letter.php:911
+#: inc/class-theme-info-letter.php:976
 msgid ""
 "Test of an info letter. An applicant gets a line confirming their "
 "application above the letter."
@@ -470,52 +497,54 @@ msgstr ""
 "ovanför brevet."
 
 #. translators: %s: email address.
-#: inc/class-theme-info-letter.php:920
+#: inc/class-theme-info-letter.php:985
 #, php-format
 msgid "Test sent to %s. You can close this tab."
 msgstr "Testet skickades till %s. Du kan stänga den här fliken."
 
-#: inc/class-theme-info-letter.php:921
+#: inc/class-theme-info-letter.php:986
 msgid "The test could not be sent. Check the site's email setup."
 msgstr ""
 "Testet kunde inte skickas. Kontrollera webbplatsens e-postinställningar."
 
-#: inc/class-theme-info-letter.php:922
+#: inc/class-theme-info-letter.php:987
 msgid "Info letter test"
 msgstr "Test av infobrev"
 
-#: inc/class-theme-info-letter.php:971
+#: inc/class-theme-info-letter.php:1043
 msgid "Page numbers"
 msgstr "Sidnummer"
 
-#: inc/class-theme-info-letter.php:974
+#: inc/class-theme-info-letter.php:1046
 msgid "This bar is not printed."
 msgstr "Den här raden skrivs inte ut."
 
-#: inc/class-theme-info-letter.php:976
+#: inc/class-theme-info-letter.php:1048
 msgid ""
 "Tip: make the PDF in Chrome or Edge. In this browser the page numbers may be "
 "missing and the browser's own headers may be printed."
-msgstr "Tips: gör PDF:en i Chrome eller Edge. I den här webbläsaren kan sidnumren saknas och webbläsarens egna sidhuvuden skrivas ut."
+msgstr ""
+"Tips: gör PDF:en i Chrome eller Edge. I den här webbläsaren kan sidnumren "
+"saknas och webbläsarens egna sidhuvuden skrivas ut."
 
-#: inc/class-theme-membership-settings.php:151
-#: inc/class-theme-membership-settings.php:228
+#: inc/class-theme-membership-settings.php:184
+#: inc/class-theme-membership-settings.php:300
 msgid "Membership settings"
 msgstr "Medlemsinställningar"
 
-#: inc/class-theme-membership-settings.php:152
+#: inc/class-theme-membership-settings.php:185
 msgid "Settings"
 msgstr "Inställningar"
 
-#: inc/class-theme-membership-settings.php:231
+#: inc/class-theme-membership-settings.php:303
 msgid "Settings saved."
 msgstr "Inställningarna har sparats."
 
-#: inc/class-theme-membership-settings.php:238
+#: inc/class-theme-membership-settings.php:310
 msgid "Membership form"
 msgstr "Medlemsformulär"
 
-#: inc/class-theme-membership-settings.php:239
+#: inc/class-theme-membership-settings.php:311
 msgid ""
 "Settings for the Membership Form block. Requests are always saved under "
 "Membership, where editors mark them handled."
@@ -523,11 +552,11 @@ msgstr ""
 "Inställningar för blocket Membership Form. Förfrågningar sparas alltid under "
 "Medlemskap, där redaktörer markerar dem som hanterade."
 
-#: inc/class-theme-membership-settings.php:242
+#: inc/class-theme-membership-settings.php:314
 msgid "Recipient email"
 msgstr "Mottagarens e-post"
 
-#: inc/class-theme-membership-settings.php:245
+#: inc/class-theme-membership-settings.php:317
 msgid ""
 "Where requests are emailed. Leave empty to use the Feedback recipient "
 "(Appearance → Rockaden). If both are empty, no notification is sent."
@@ -535,11 +564,11 @@ msgstr ""
 "Vart förfrågningarna mejlas. Lämna tomt för att använda mottagaren för "
 "feedback (Utseende → Rockaden). Är båda tomma skickas inget mejl."
 
-#: inc/class-theme-membership-settings.php:249
+#: inc/class-theme-membership-settings.php:321
 msgid "Schools"
 msgstr "Skolor"
 
-#: inc/class-theme-membership-settings.php:252
+#: inc/class-theme-membership-settings.php:324
 msgid ""
 "One school per line, offered in the Skolschack dropdown. Leave empty to let "
 "people type the school name instead."
@@ -547,19 +576,19 @@ msgstr ""
 "En skola per rad, visas i listan för Skolschack. Lämna tomt för att låta "
 "besökaren skriva skolans namn själv."
 
-#: inc/class-theme-membership-settings.php:256
+#: inc/class-theme-membership-settings.php:328
 msgid "Identify the member by"
 msgstr "Identifiera medlemmen med"
 
-#: inc/class-theme-membership-settings.php:259
+#: inc/class-theme-membership-settings.php:331
 msgid "Birth date"
 msgstr "Födelsedatum"
 
-#: inc/class-theme-membership-settings.php:260
+#: inc/class-theme-membership-settings.php:332
 msgid "Full personnummer"
 msgstr "Fullständigt personnummer"
 
-#: inc/class-theme-membership-settings.php:262
+#: inc/class-theme-membership-settings.php:334
 msgid ""
 "Collect only what the member register needs. A personnummer is shown in the "
 "admin only, never in the notification email."
@@ -567,7 +596,7 @@ msgstr ""
 "Samla bara in det medlemsregistret behöver. Ett personnummer visas bara i "
 "adminpanelen, aldrig i mejlet till klubben."
 
-#: inc/class-theme-membership-settings.php:269
+#: inc/class-theme-membership-settings.php:341
 msgid ""
 "Sent below the confirmation to someone who applies, in the language they "
 "used the site in. A category without its own letter gets the default; with "
@@ -579,68 +608,84 @@ msgstr ""
 "inget standardbrev heller skickas bara den korta bekräftelsen. Aldrig ett "
 "brev på det andra språket."
 
-#: inc/class-theme-membership-settings.php:270
+#: inc/class-theme-membership-settings.php:342
 msgid "Write letters"
 msgstr "Skriv brev"
 
-#: inc/class-theme-membership-settings.php:274
+#: inc/class-theme-membership-settings.php:346
 msgid "Letters"
 msgstr "Brev"
 
-#: inc/class-theme-membership-settings.php:277
+#: inc/class-theme-membership-settings.php:349
 msgid "Only published letters are listed."
 msgstr "Bara publicerade brev visas."
 
-#: inc/class-theme-membership-settings.php:282
-msgid "Letter values"
-msgstr "Värden för brev"
-
-#: inc/class-theme-membership-settings.php:289
+#: inc/class-theme-membership-settings.php:361
 msgid ""
-"One <code>name = value</code> per line; write <code>{name}</code> in a "
-"letter to insert the value. Names use a–z, 0–9 and _. Change a fee or a date "
+"Write <code>{name}</code> in a letter to insert the value: in a Swedish "
+"letter the Swedish one, in an English letter the English one, or the Swedish "
+"one when that is empty. Names use a–z, 0–9 and _. Change a fee or a date "
 "here once instead of in every letter. <code>{school}</code> is built in: the "
 "applicant's school when it is one from the Schools list, otherwise \"your "
 "school\"."
 msgstr ""
-"En <code>namn = värde</code> per rad; skriv <code>{namn}</code> i ett brev "
-"för att infoga värdet. Namn använder a–z, 0–9 och _. Ändra en avgift eller "
-"ett datum här en gång i stället för i varje brev. <code>{school}</code> är "
+"Skriv <code>{namn}</code> i ett brev för att infoga värdet: i ett svenskt "
+"brev det svenska, i ett engelskt brev det engelska, eller det svenska om det "
+"engelska är tomt. Namn använder a–z, 0–9 och _. Ändra en avgift eller ett "
+"datum här en gång i stället för i varje brev. <code>{school}</code> är "
 "inbyggt: den sökandes skola om den finns i listan Skolor, annars \"din "
 "skola\"."
 
-#: inc/class-theme-membership-settings.php:313
-#: inc/class-theme-membership-settings.php:381
+#: inc/class-theme-membership-settings.php:417
 msgid "Default"
 msgstr "Standard"
 
-#: inc/class-theme-membership-settings.php:318
-#: inc/class-theme-membership-settings.php:371
-msgid "Swedish"
-msgstr "Svenska"
-
-#: inc/class-theme-membership-settings.php:319
-#: inc/class-theme-membership-settings.php:372
-#: inc/class-theme-membership.php:842
-msgid "English"
-msgstr "Engelska"
-
-#: inc/class-theme-membership-settings.php:339
+#: inc/class-theme-membership-settings.php:421
 msgid "— None —"
 msgstr "— Inget —"
 
-#: inc/class-theme-membership-settings.php:339
+#: inc/class-theme-membership-settings.php:431
 msgid "— Use default —"
 msgstr "— Använd standard —"
 
-#. translators: %s: letter title.
-#: inc/class-theme-membership-settings.php:347
+#. translators: %s: the Skolschack category's name.
+#: inc/class-theme-membership-settings.php:443
 #, php-format
-msgid "%s (not published)"
-msgstr "%s (inte publicerat)"
+msgid "— Use %s —"
+msgstr "— Använd %s —"
+
+#. translators: %s: the Skolschack category's name.
+#: inc/class-theme-membership-settings.php:482
+#, php-format
+msgid "%s, per school"
+msgstr "%s, per skola"
+
+#: inc/class-theme-membership-settings.php:484
+msgid "Only for a school that needs a letter of its own."
+msgstr "Bara för en skola som behöver ett eget brev."
+
+#: inc/class-theme-membership-settings.php:492
+msgid "Not on the Schools list"
+msgstr "Finns inte i listan Skolor"
+
+#. translators: %s: school name.
+#: inc/class-theme-membership-settings.php:538
+#, php-format
+msgid ""
+"%s is not on the Schools list, so its letters are never sent. Was it "
+"renamed? Choose them again for the new name, then set this row to none."
+msgstr ""
+"%s finns inte i listan Skolor, så skolans brev skickas aldrig. Har den bytt "
+"namn? Välj breven igen för det nya namnet och nollställ sedan den här raden."
+
+#. translators: %s: row and language, e.g. "Default · Swedish".
+#: inc/class-theme-membership-settings.php:547
+#, php-format
+msgid "The letter chosen for %s no longer exists. Choose another one."
+msgstr "Brevet som valts för %s finns inte längre. Välj ett annat."
 
 #. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
-#: inc/class-theme-membership-settings.php:385
+#: inc/class-theme-membership-settings.php:550
 #, php-format
 msgid ""
 "\"%1$s\" (%2$s) is not published, so it is not sent. Publish it or choose "
@@ -649,19 +694,50 @@ msgstr ""
 "”%1$s” (%2$s) är inte publicerat och skickas därför inte. Publicera det "
 "eller välj ett annat brev."
 
-#. translators: %s: row and language, e.g. "Default · Swedish".
-#: inc/class-theme-membership-settings.php:387
+#. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
+#: inc/class-theme-membership-settings.php:553
 #, php-format
-msgid "The letter chosen for %s no longer exists. Choose another one."
-msgstr "Brevet som valts för %s finns inte längre. Välj ett annat."
-
-#: inc/class-theme-membership-settings.php:407
 msgid ""
-"These lines are not used, because they are not \"name = value\" with a name "
-"of a–z, 0–9 and _ only:"
+"\"%1$s\" (%2$s) is a letter in the other language: its tags would get the "
+"wrong values. Choose another letter, or change its language in the letter's "
+"settings."
 msgstr ""
-"De här raderna används inte, eftersom de inte har formen ”namn = värde” med "
-"ett namn av bara a–z, 0–9 och _:"
+"\"%1$s\" (%2$s) är ett brev på det andra språket: dess taggar skulle få fel "
+"värden. Välj ett annat brev, eller ändra brevets språk i dess inställningar."
+
+#: inc/class-theme-membership-settings.php:576
+#: inc/class-theme-membership-settings.php:604
+msgid "Tag"
+msgstr "Tagg"
+
+#: inc/class-theme-membership-settings.php:589
+msgid "Add tag"
+msgstr "Lägg till tagg"
+
+#: inc/class-theme-membership-settings.php:605
+#: inc/class-theme-membership-settings.php:606
+msgid "New tag"
+msgstr "Ny tagg"
+
+#: inc/class-theme-membership-settings.php:606
+msgid "Same as Swedish"
+msgstr "Samma som svenska"
+
+#: inc/class-theme-membership-settings.php:607
+msgid "Remove tag"
+msgstr "Ta bort tagg"
+
+#: inc/class-theme-membership-settings.php:625
+msgid ""
+"These tags are not used. A name may only have a–z, 0–9 and _, and each name "
+"can be used once; school is built in."
+msgstr ""
+"De här taggarna används inte. Ett namn får bara innehålla a–z, 0–9 och _, "
+"och varje namn kan användas en gång; school är inbyggt."
+
+#: inc/class-theme-membership-settings.php:628
+msgid "(no name)"
+msgstr "(inget namn)"
 
 #: inc/class-theme-membership.php:118 inc/class-theme-membership.php:122
 msgid "Membership requests"
@@ -823,10 +899,6 @@ msgstr "Telefon (vårdnadshavare 2)"
 #: inc/class-theme-membership.php:838
 msgid "Address (parent or guardian 2)"
 msgstr "Adress (vårdnadshavare 2)"
-
-#: inc/class-theme-membership.php:842 inc/class-theme-settings.php:462
-msgid "Language"
-msgstr "Språk"
 
 #: inc/class-theme-membership.php:854
 msgid ""
@@ -1554,6 +1626,20 @@ msgstr "Sidhuvud"
 msgctxt "Template part name"
 msgid "Footer"
 msgstr "Sidfot"
+
+#~ msgid "Letter values"
+#~ msgstr "Värden för brev"
+
+#, php-format
+#~ msgid "%s (not published)"
+#~ msgstr "%s (inte publicerat)"
+
+#~ msgid ""
+#~ "These lines are not used, because they are not \"name = value\" with a "
+#~ "name of a–z, 0–9 and _ only:"
+#~ msgstr ""
+#~ "De här raderna används inte, eftersom de inte har formen ”namn = värde” "
+#~ "med ett namn av bara a–z, 0–9 och _:"
 
 #, php-format
 #~ msgid "[Test] %s"
