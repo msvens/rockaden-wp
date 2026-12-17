@@ -11,7 +11,7 @@ both zips.
 
 ## Requirements
 
-- WordPress 6.5+
+- WordPress 7.2+
 - PHP 8.1+
 
 ## Installation
