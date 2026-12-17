@@ -36,6 +36,8 @@
 	};
 
 	blocks.registerBlockType( 'rockaden/letter-section', {
+		// Declared on the block type: the InnerBlocks prop is deprecated since WP 7.2.
+		template: [ [ 'core/paragraph' ] ],
 		edit: function ( props ) {
 			var showIn = props.attributes.showIn === 'email' ? 'email' : 'print';
 			var setShowIn = function ( val ) {
@@ -50,10 +52,7 @@
 					position: 'relative',
 				},
 			} );
-			var innerBlocksProps = useInnerBlocksProps(
-				{},
-				{ template: [ [ 'core/paragraph' ] ] }
-			);
+			var innerBlocksProps = useInnerBlocksProps();
 
 			return el(
 				Fragment,

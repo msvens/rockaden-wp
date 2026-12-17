@@ -32,6 +32,9 @@
 	var ALLOWED = [ 'rockaden/sidebar-card' ];
 
 	blocks.registerBlockType( 'rockaden/sidebar', {
+		// One empty card to start, so the block is never a blank box. Declared
+		// on the block type: the InnerBlocks prop is deprecated since WP 7.2.
+		template: [ [ 'rockaden/sidebar-card' ] ],
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -48,8 +51,6 @@
 			var innerBlocksProps = useInnerBlocksProps( blockProps, {
 				allowedBlocks: ALLOWED,
 				orientation: 'vertical',
-				// One empty card to start, so the block is never a blank box.
-				template: [ [ 'rockaden/sidebar-card' ] ],
 			} );
 
 			return el(
