@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Rockaden Theme\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/rockaden-wp\n"
-"POT-Creation-Date: 2026-12-11T10:47:21+00:00\n"
+"POT-Creation-Date: 2026-12-19T10:42:47+00:00\n"
 "PO-Revision-Date: 2026-05-26\n"
 "Language: sv_SE\n"
 "MIME-Version: 1.0\n"
@@ -43,7 +43,7 @@ msgstr "SK Rockaden"
 msgid "https://rockaden.se"
 msgstr "https://rockaden.se"
 
-#: blocks/feedback-form/render.php:40 blocks/membership-form/render.php:153
+#: blocks/feedback-form/render.php:40 blocks/membership-form/render.php:225
 msgid "Sending…"
 msgstr "Skickar…"
 
@@ -51,21 +51,22 @@ msgstr "Skickar…"
 msgid "Thanks! Your message has been sent."
 msgstr "Tack! Ditt meddelande har skickats."
 
-#: blocks/feedback-form/render.php:42 blocks/membership-form/render.php:155
+#: blocks/feedback-form/render.php:42 blocks/membership-form/render.php:228
 msgid "Something went wrong. Please try again."
 msgstr "Något gick fel. Försök igen."
 
-#: blocks/feedback-form/render.php:45 blocks/membership-form/render.php:276
-#: blocks/membership-form/render.php:322 inc/class-theme-feedback.php:214
-#: inc/class-theme-feedback.php:267 inc/class-theme-membership.php:824
+#: blocks/feedback-form/render.php:45 blocks/membership-form/render.php:383
+#: blocks/membership-form/render.php:429 blocks/membership-form/render.php:510
+#: inc/class-theme-feedback.php:214 inc/class-theme-feedback.php:267
+#: inc/class-theme-membership.php:834
 msgid "Name"
 msgstr "Namn"
 
-#: blocks/feedback-form/render.php:49 blocks/membership-form/render.php:288
-#: blocks/membership-form/render.php:369 blocks/membership-form/render.php:393
+#: blocks/feedback-form/render.php:49 blocks/membership-form/render.php:395
+#: blocks/membership-form/render.php:476 blocks/membership-form/render.php:522
 #: inc/class-theme-feedback.php:216 inc/class-theme-feedback.php:269
-#: inc/class-theme-feedback.php:288 inc/class-theme-membership.php:830
-#: inc/class-theme-membership.php:1300
+#: inc/class-theme-feedback.php:288 inc/class-theme-membership.php:840
+#: inc/class-theme-membership.php:1345
 msgid "Email"
 msgstr "E-post"
 
@@ -73,12 +74,12 @@ msgstr "E-post"
 msgid "Optional — add it if you'd like us to be able to contact you."
 msgstr "Valfritt – fyll i om du vill att vi ska kunna kontakta dig."
 
-#: blocks/feedback-form/render.php:54 inc/class-theme-membership.php:932
-#: inc/class-theme-membership.php:1155
+#: blocks/feedback-form/render.php:54 inc/class-theme-membership.php:968
+#: inc/class-theme-membership.php:1195
 msgid "Message"
 msgstr "Meddelande"
 
-#: blocks/feedback-form/render.php:60 blocks/membership-form/render.php:411
+#: blocks/feedback-form/render.php:60 blocks/membership-form/render.php:544
 msgid "Website"
 msgstr "Webbplats"
 
@@ -102,19 +103,19 @@ msgstr "Inga nyheter än."
 msgid "Read more"
 msgstr "Läs mer"
 
-#: blocks/membership-form/render.php:106
+#: blocks/membership-form/render.php:178
 msgid "Street address"
 msgstr "Gatuadress"
 
-#: blocks/membership-form/render.php:120
+#: blocks/membership-form/render.php:192
 msgid "Postal code"
 msgstr "Postnummer"
 
-#: blocks/membership-form/render.php:132
+#: blocks/membership-form/render.php:204
 msgid "City"
 msgstr "Ort"
 
-#: blocks/membership-form/render.php:154
+#: blocks/membership-form/render.php:226
 msgid ""
 "Thank you! We have received your application and sent a confirmation to your "
 "email. We will be in touch once we have reviewed it."
@@ -122,7 +123,7 @@ msgstr ""
 "Tack! Vi har tagit emot din anmälan och skickat en bekräftelse till din e-"
 "post. Vi hör av oss när vi har gått igenom den."
 
-#: blocks/membership-form/render.php:154
+#: blocks/membership-form/render.php:227
 msgid ""
 "Thank you! We have received your request to leave and sent a confirmation to "
 "your email. We will be in touch before anything changes."
@@ -130,104 +131,145 @@ msgstr ""
 "Tack! Vi har tagit emot din begäran om utträde och skickat en bekräftelse "
 "till din e-post. Vi hör av oss innan något ändras."
 
-#: blocks/membership-form/render.php:157 blocks/membership-form/render.php:427
+#: blocks/membership-form/render.php:230 blocks/membership-form/render.php:567
 msgid "Send the request to leave?"
 msgstr "Skicka begäran om utträde?"
 
-#: blocks/membership-form/render.php:164
+#: blocks/membership-form/render.php:239
 msgid "Required field"
 msgstr "Obligatoriskt fält"
 
-#: blocks/membership-form/render.php:173 inc/class-theme-membership.php:823
-#: inc/class-theme-membership.php:1299
+#: blocks/membership-form/render.php:244
+msgid "What would you like to do?"
+msgstr "Vad vill du göra?"
+
+#: blocks/membership-form/render.php:247
+msgid "Join the club"
+msgstr "Bli medlem"
+
+#: blocks/membership-form/render.php:251
+msgid "Leave the club"
+msgstr "Begära utträde"
+
+#: blocks/membership-form/render.php:263 inc/class-theme-membership.php:833
+#: inc/class-theme-membership.php:1344
 msgid "Category"
 msgstr "Kategori"
 
-#: blocks/membership-form/render.php:175
+#: blocks/membership-form/render.php:265
 msgid "Choose…"
 msgstr "Välj…"
 
-#: blocks/membership-form/render.php:189
+#: blocks/membership-form/render.php:277
+msgid "Who is leaving?"
+msgstr "Vem gäller det?"
+
+#: blocks/membership-form/render.php:280
+msgid "Myself"
+msgstr "Mig själv"
+
+#: blocks/membership-form/render.php:284
+msgid "My child"
+msgstr "Mitt barn"
+
+#: blocks/membership-form/render.php:295
 msgid "First name"
 msgstr "Förnamn"
 
-#: blocks/membership-form/render.php:197
+#: blocks/membership-form/render.php:295
+msgid "Child's first name"
+msgstr "Barnets förnamn"
+
+#: blocks/membership-form/render.php:303
 msgid "Last name"
 msgstr "Efternamn"
 
-#: blocks/membership-form/render.php:209 inc/class-theme-membership.php:917
-#: inc/class-theme-membership.php:1121
+#: blocks/membership-form/render.php:303
+msgid "Child's last name"
+msgstr "Barnets efternamn"
+
+#: blocks/membership-form/render.php:315 inc/class-theme-membership.php:953
+#: inc/class-theme-membership.php:1161
 msgid "Personal identity number"
 msgstr "Personnummer"
 
-#: blocks/membership-form/render.php:215
+#: blocks/membership-form/render.php:315
+msgid "Child's personal identity number"
+msgstr "Barnets personnummer"
+
+#: blocks/membership-form/render.php:321
 msgid "YYYYMMDD-NNNN"
 msgstr "ÅÅÅÅMMDD-NNNN"
 
-#: blocks/membership-form/render.php:221 inc/class-theme-membership.php:825
+#: blocks/membership-form/render.php:327 inc/class-theme-membership.php:835
 msgid "Date of birth"
 msgstr "Födelsedatum"
 
-#: blocks/membership-form/render.php:227
+#: blocks/membership-form/render.php:327
+msgid "Child's date of birth"
+msgstr "Barnets födelsedatum"
+
+#: blocks/membership-form/render.php:333
 msgid "YYYY-MM-DD"
 msgstr "ÅÅÅÅ-MM-DD"
 
-#: blocks/membership-form/render.php:236 blocks/membership-form/render.php:240
-#: blocks/membership-form/render.php:252 inc/class-theme-info-letter.php:1032
-#: inc/class-theme-membership.php:839
+#: blocks/membership-form/render.php:343 blocks/membership-form/render.php:347
+#: blocks/membership-form/render.php:359 inc/class-theme-info-letter.php:1056
+#: inc/class-theme-membership.php:849
 msgid "School"
 msgstr "Skola"
 
-#: blocks/membership-form/render.php:242
+#: blocks/membership-form/render.php:349
 msgid "Choose a school…"
 msgstr "Välj skola…"
 
-#: blocks/membership-form/render.php:261 inc/class-theme-membership.php:840
+#: blocks/membership-form/render.php:368 inc/class-theme-membership.php:850
 msgid "Grade/class"
 msgstr "Årskurs/klass"
 
-#: blocks/membership-form/render.php:272 inc/class-theme-membership.php:826
+#: blocks/membership-form/render.php:379 blocks/membership-form/render.php:506
+#: inc/class-theme-membership.php:836
 msgid "Parent or guardian"
 msgstr "Vårdnadshavare"
 
-#: blocks/membership-form/render.php:299 blocks/membership-form/render.php:341
-#: blocks/membership-form/render.php:378
+#: blocks/membership-form/render.php:406 blocks/membership-form/render.php:448
+#: blocks/membership-form/render.php:485
 msgid "Phone (optional)"
 msgstr "Telefon (valfritt)"
 
-#: blocks/membership-form/render.php:318
+#: blocks/membership-form/render.php:425
 msgid "Add another parent or guardian"
 msgstr "Lägg till en vårdnadshavare till"
 
-#: blocks/membership-form/render.php:333
+#: blocks/membership-form/render.php:440
 msgid "Email (optional)"
 msgstr "E-post (valfritt)"
 
-#: blocks/membership-form/render.php:353
+#: blocks/membership-form/render.php:460
 msgid "Lives at a different address"
 msgstr "Bor på en annan adress"
 
-#: blocks/membership-form/render.php:364
+#: blocks/membership-form/render.php:471
 msgid "Contact details"
 msgstr "Kontaktuppgifter"
 
-#: blocks/membership-form/render.php:399
+#: blocks/membership-form/render.php:528
 msgid "We will send a confirmation here."
 msgstr "Vi skickar en bekräftelse hit."
 
-#: blocks/membership-form/render.php:405
+#: blocks/membership-form/render.php:538
 msgid "Message (optional)"
 msgstr "Meddelande (valfritt)"
 
-#: blocks/membership-form/render.php:416
+#: blocks/membership-form/render.php:552
 msgid "Send application"
 msgstr "Skicka anmälan"
 
-#: blocks/membership-form/render.php:416
+#: blocks/membership-form/render.php:553
 msgid "Send request"
 msgstr "Skicka begäran"
 
-#: blocks/membership-form/render.php:428
+#: blocks/membership-form/render.php:568
 msgid ""
 "The request goes to the club. The membership does not end until we have "
 "contacted you and confirmed it."
@@ -235,23 +277,23 @@ msgstr ""
 "Begäran skickas till klubben. Medlemskapet avslutas inte förrän vi har "
 "kontaktat dig och bekräftat den."
 
-#: blocks/membership-form/render.php:430
+#: blocks/membership-form/render.php:570
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: blocks/membership-form/render.php:431
+#: blocks/membership-form/render.php:571
 msgid "Yes, send the request"
 msgstr "Ja, skicka begäran"
 
-#: blocks/membership-form/render.php:442
+#: blocks/membership-form/render.php:585
 msgid "Thank you for your application!"
 msgstr "Tack för din anmälan!"
 
-#: blocks/membership-form/render.php:442
+#: blocks/membership-form/render.php:586
 msgid "Thank you, we have received your request"
 msgstr "Tack, vi har tagit emot din begäran"
 
-#: blocks/membership-form/render.php:448
+#: blocks/membership-form/render.php:595
 msgid ""
 "A confirmation is on its way to your email. A person at the club reviews "
 "each application, so it may take a few days before we are in touch. Your "
@@ -261,7 +303,7 @@ msgstr ""
 "klubben, så det kan dröja några dagar innan vi hör av oss. Medlemskapet "
 "börjar när vi har bekräftat det."
 
-#: blocks/membership-form/render.php:449
+#: blocks/membership-form/render.php:596
 msgid ""
 "A confirmation is on its way to your email. A person at the club reviews "
 "each request, so it may take a few days. Your membership only ends once we "
@@ -271,11 +313,11 @@ msgstr ""
 "klubben, så det kan dröja några dagar. Medlemskapet avslutas först när vi "
 "har kontaktat dig."
 
-#: blocks/membership-form/render.php:454
+#: blocks/membership-form/render.php:602
 msgid "Close"
 msgstr "Stäng"
 
-#: blocks/membership-form/render.php:458
+#: blocks/membership-form/render.php:606
 msgid "Please enable JavaScript to send the form."
 msgstr "Aktivera JavaScript för att skicka formuläret."
 
@@ -320,7 +362,7 @@ msgstr "Visa feedback"
 msgid "Please fill in your name and a message."
 msgstr "Fyll i ditt namn och ett meddelande."
 
-#: inc/class-theme-feedback.php:157 inc/class-theme-membership.php:575
+#: inc/class-theme-feedback.php:157 inc/class-theme-membership.php:583
 msgid "Enter a valid email address or leave the field empty."
 msgstr "Ange en giltig e-postadress eller lämna fältet tomt."
 
@@ -348,83 +390,83 @@ msgstr "Avsändare"
 msgid "From"
 msgstr "Från"
 
-#: inc/class-theme-info-letter.php:165
+#: inc/class-theme-info-letter.php:168
 msgid "Heading, e.g. Welcome to the club!"
 msgstr "Rubrik, t.ex. Välkommen till klubben!"
 
-#: inc/class-theme-info-letter.php:191
+#: inc/class-theme-info-letter.php:194
 msgid "Who the letter is for and what the club offers."
 msgstr "Vem brevet är till och vad klubben erbjuder."
 
 #. translators: {fee} is a placeholder tag and must stay as it is.
-#: inc/class-theme-info-letter.php:193
+#: inc/class-theme-info-letter.php:196
 msgid "Membership costs {fee} per term."
 msgstr "Medlemskap kostar {fee} per termin."
 
-#: inc/class-theme-info-letter.php:198
+#: inc/class-theme-info-letter.php:201
 msgid "Only on paper, e.g. how to sign up on the website."
 msgstr "Bara på papper, t.ex. hur man anmäler sig på webbplatsen."
 
-#: inc/class-theme-info-letter.php:218
+#: inc/class-theme-info-letter.php:221
 msgid "Only in the email, e.g. how to pay now that the application is in."
 msgstr "Bara i e-posten, t.ex. hur man betalar nu när anmälan är inskickad."
 
-#: inc/class-theme-info-letter.php:425 inc/class-theme-info-letter.php:947
+#: inc/class-theme-info-letter.php:428 inc/class-theme-info-letter.php:971
 #: inc/class-theme-membership-settings.php:212
 msgid "You are not allowed to do that."
 msgstr "Du har inte behörighet att göra det."
 
-#: inc/class-theme-info-letter.php:438 inc/class-theme-info-letter.php:440
-#: inc/class-theme-info-letter.php:441
+#: inc/class-theme-info-letter.php:441 inc/class-theme-info-letter.php:443
+#: inc/class-theme-info-letter.php:444
 #: inc/class-theme-membership-settings.php:339
 msgid "Info letters"
 msgstr "Infobrev"
 
-#: inc/class-theme-info-letter.php:439
+#: inc/class-theme-info-letter.php:442
 msgid "Info letter"
 msgstr "Infobrev"
 
-#: inc/class-theme-info-letter.php:442
+#: inc/class-theme-info-letter.php:445
 msgid "New info letter"
 msgstr "Nytt infobrev"
 
-#: inc/class-theme-info-letter.php:443
+#: inc/class-theme-info-letter.php:446
 msgid "Edit info letter"
 msgstr "Redigera infobrev"
 
-#: inc/class-theme-info-letter.php:444
+#: inc/class-theme-info-letter.php:447
 msgid "Search info letters"
 msgstr "Sök infobrev"
 
-#: inc/class-theme-info-letter.php:445
+#: inc/class-theme-info-letter.php:448
 msgid "No info letters."
 msgstr "Inga infobrev."
 
-#: inc/class-theme-info-letter.php:784
+#: inc/class-theme-info-letter.php:808
 msgid "Tags, test & print"
 msgstr "Taggar, test och utskrift"
 
-#: inc/class-theme-info-letter.php:802 inc/class-theme-membership.php:842
+#: inc/class-theme-info-letter.php:826 inc/class-theme-membership.php:852
 #: inc/class-theme-settings.php:462
 msgid "Language"
 msgstr "Språk"
 
-#: inc/class-theme-info-letter.php:804
-#: inc/class-theme-membership-settings.php:383
-#: inc/class-theme-membership-settings.php:577
-#: inc/class-theme-membership-settings.php:605
+#: inc/class-theme-info-letter.php:828
+#: inc/class-theme-membership-settings.php:384
+#: inc/class-theme-membership-settings.php:586
+#: inc/class-theme-membership-settings.php:614
 msgid "Swedish"
 msgstr "Svenska"
 
-#: inc/class-theme-info-letter.php:805
-#: inc/class-theme-membership-settings.php:384
-#: inc/class-theme-membership-settings.php:578
-#: inc/class-theme-membership-settings.php:606
-#: inc/class-theme-membership.php:842
+#: inc/class-theme-info-letter.php:829
+#: inc/class-theme-membership-settings.php:385
+#: inc/class-theme-membership-settings.php:587
+#: inc/class-theme-membership-settings.php:615
+#: inc/class-theme-membership.php:852
 msgid "English"
 msgstr "Engelska"
 
-#: inc/class-theme-info-letter.php:808
+#: inc/class-theme-info-letter.php:832
 msgid ""
 "Decides which value each tag gets, and in which column of the membership "
 "settings the letter can be chosen. The list below follows after saving and "
@@ -434,61 +476,61 @@ msgstr ""
 "medlemsinställningarna brevet kan väljas. Listan nedan uppdateras när du har "
 "sparat och laddat om sidan."
 
-#: inc/class-theme-info-letter.php:813
+#: inc/class-theme-info-letter.php:837
 msgid "Save the letter first to test or print it."
 msgstr "Spara brevet först för att kunna testa eller skriva ut det."
 
-#: inc/class-theme-info-letter.php:820
+#: inc/class-theme-info-letter.php:844
 msgid "Send test to me"
 msgstr "Skicka test till mig"
 
 #. translators: %s: email address.
-#: inc/class-theme-info-letter.php:824
+#: inc/class-theme-info-letter.php:848
 #, php-format
 msgid "Sent to %s, as the email version."
 msgstr "Skickas till %s, som mejlversionen."
 
-#: inc/class-theme-info-letter.php:827 inc/class-theme-info-letter.php:1045
+#: inc/class-theme-info-letter.php:851 inc/class-theme-info-letter.php:1069
 msgid "Print / Save as PDF"
 msgstr "Skriv ut / Spara som PDF"
 
-#: inc/class-theme-info-letter.php:828
+#: inc/class-theme-info-letter.php:852
 msgid "Both use the last saved version — save your changes first."
 msgstr ""
 "Båda använder den senast sparade versionen – spara dina ändringar först."
 
-#: inc/class-theme-info-letter.php:830 inc/class-theme-info-letter.php:905
+#: inc/class-theme-info-letter.php:854 inc/class-theme-info-letter.php:929
 msgid "Duplicate"
 msgstr "Duplicera"
 
-#: inc/class-theme-info-letter.php:831
+#: inc/class-theme-info-letter.php:855
 msgid "Makes a draft copy of the last saved version and opens it."
 msgstr "Gör en utkastkopia av den senast sparade versionen och öppnar den."
 
-#: inc/class-theme-info-letter.php:863
-#: inc/class-theme-membership-settings.php:354
+#: inc/class-theme-info-letter.php:887
+#: inc/class-theme-membership-settings.php:355
 msgid "Tags"
 msgstr "Taggar"
 
-#: inc/class-theme-info-letter.php:864
+#: inc/class-theme-info-letter.php:888
 msgid "Type { in the text to insert one."
 msgstr "Skriv { i texten för att infoga en."
 
-#: inc/class-theme-info-letter.php:873
+#: inc/class-theme-info-letter.php:897
 msgid "The applicant's school; shown with the first school on the list."
 msgstr "Den sökandes skola; visas här med första skolan i listan."
 
-#: inc/class-theme-info-letter.php:881
+#: inc/class-theme-info-letter.php:905
 msgid "Change the values"
 msgstr "Ändra värdena"
 
 #. translators: %s: title of the letter being copied.
-#: inc/class-theme-info-letter.php:924
+#: inc/class-theme-info-letter.php:948
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (kopia)"
 
-#: inc/class-theme-info-letter.php:976
+#: inc/class-theme-info-letter.php:1000
 msgid ""
 "Test of an info letter. An applicant gets a line confirming their "
 "application above the letter."
@@ -497,29 +539,29 @@ msgstr ""
 "ovanför brevet."
 
 #. translators: %s: email address.
-#: inc/class-theme-info-letter.php:985
+#: inc/class-theme-info-letter.php:1009
 #, php-format
 msgid "Test sent to %s. You can close this tab."
 msgstr "Testet skickades till %s. Du kan stänga den här fliken."
 
-#: inc/class-theme-info-letter.php:986
+#: inc/class-theme-info-letter.php:1010
 msgid "The test could not be sent. Check the site's email setup."
 msgstr ""
 "Testet kunde inte skickas. Kontrollera webbplatsens e-postinställningar."
 
-#: inc/class-theme-info-letter.php:987
+#: inc/class-theme-info-letter.php:1011
 msgid "Info letter test"
 msgstr "Test av infobrev"
 
-#: inc/class-theme-info-letter.php:1043
+#: inc/class-theme-info-letter.php:1067
 msgid "Page numbers"
 msgstr "Sidnummer"
 
-#: inc/class-theme-info-letter.php:1046
+#: inc/class-theme-info-letter.php:1070
 msgid "This bar is not printed."
 msgstr "Den här raden skrivs inte ut."
 
-#: inc/class-theme-info-letter.php:1048
+#: inc/class-theme-info-letter.php:1072
 msgid ""
 "Tip: make the PDF in Chrome or Edge. In this browser the page numbers may be "
 "missing and the browser's own headers may be printed."
@@ -609,18 +651,24 @@ msgstr ""
 "brev på det andra språket."
 
 #: inc/class-theme-membership-settings.php:342
+msgid ""
+"Someone who asks to leave gets the Leave letter when there is one, never the "
+"default. It is sent when the request arrives, before anyone has handled it."
+msgstr "Den som begär utträde får brevet för Utträde om det finns ett, aldrig standardbrevet. Det skickas när begäran kommer in, innan någon har hanterat den."
+
+#: inc/class-theme-membership-settings.php:343
 msgid "Write letters"
 msgstr "Skriv brev"
 
-#: inc/class-theme-membership-settings.php:346
+#: inc/class-theme-membership-settings.php:347
 msgid "Letters"
 msgstr "Brev"
 
-#: inc/class-theme-membership-settings.php:349
+#: inc/class-theme-membership-settings.php:350
 msgid "Only published letters are listed."
 msgstr "Bara publicerade brev visas."
 
-#: inc/class-theme-membership-settings.php:361
+#: inc/class-theme-membership-settings.php:362
 msgid ""
 "Write <code>{name}</code> in a letter to insert the value: in a Swedish "
 "letter the Swedish one, in an English letter the English one, or the Swedish "
@@ -636,40 +684,41 @@ msgstr ""
 "inbyggt: den sökandes skola om den finns i listan Skolor, annars \"din "
 "skola\"."
 
-#: inc/class-theme-membership-settings.php:417
+#: inc/class-theme-membership-settings.php:418
 msgid "Default"
 msgstr "Standard"
 
-#: inc/class-theme-membership-settings.php:421
+#: inc/class-theme-membership-settings.php:422
+#: inc/class-theme-membership-settings.php:441
 msgid "— None —"
 msgstr "— Inget —"
 
-#: inc/class-theme-membership-settings.php:431
+#: inc/class-theme-membership-settings.php:432
 msgid "— Use default —"
 msgstr "— Använd standard —"
 
 #. translators: %s: the Skolschack category's name.
-#: inc/class-theme-membership-settings.php:443
+#: inc/class-theme-membership-settings.php:452
 #, php-format
 msgid "— Use %s —"
 msgstr "— Använd %s —"
 
 #. translators: %s: the Skolschack category's name.
-#: inc/class-theme-membership-settings.php:482
+#: inc/class-theme-membership-settings.php:491
 #, php-format
 msgid "%s, per school"
 msgstr "%s, per skola"
 
-#: inc/class-theme-membership-settings.php:484
+#: inc/class-theme-membership-settings.php:493
 msgid "Only for a school that needs a letter of its own."
 msgstr "Bara för en skola som behöver ett eget brev."
 
-#: inc/class-theme-membership-settings.php:492
+#: inc/class-theme-membership-settings.php:501
 msgid "Not on the Schools list"
 msgstr "Finns inte i listan Skolor"
 
 #. translators: %s: school name.
-#: inc/class-theme-membership-settings.php:538
+#: inc/class-theme-membership-settings.php:547
 #, php-format
 msgid ""
 "%s is not on the Schools list, so its letters are never sent. Was it "
@@ -679,13 +728,13 @@ msgstr ""
 "namn? Välj breven igen för det nya namnet och nollställ sedan den här raden."
 
 #. translators: %s: row and language, e.g. "Default · Swedish".
-#: inc/class-theme-membership-settings.php:547
+#: inc/class-theme-membership-settings.php:556
 #, php-format
 msgid "The letter chosen for %s no longer exists. Choose another one."
 msgstr "Brevet som valts för %s finns inte längre. Välj ett annat."
 
 #. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
-#: inc/class-theme-membership-settings.php:550
+#: inc/class-theme-membership-settings.php:559
 #, php-format
 msgid ""
 "\"%1$s\" (%2$s) is not published, so it is not sent. Publish it or choose "
@@ -695,7 +744,7 @@ msgstr ""
 "eller välj ett annat brev."
 
 #. translators: 1: letter title, 2: row and language, e.g. "Default · Swedish".
-#: inc/class-theme-membership-settings.php:553
+#: inc/class-theme-membership-settings.php:562
 #, php-format
 msgid ""
 "\"%1$s\" (%2$s) is a letter in the other language: its tags would get the "
@@ -705,29 +754,29 @@ msgstr ""
 "\"%1$s\" (%2$s) är ett brev på det andra språket: dess taggar skulle få fel "
 "värden. Välj ett annat brev, eller ändra brevets språk i dess inställningar."
 
-#: inc/class-theme-membership-settings.php:576
-#: inc/class-theme-membership-settings.php:604
+#: inc/class-theme-membership-settings.php:585
+#: inc/class-theme-membership-settings.php:613
 msgid "Tag"
 msgstr "Tagg"
 
-#: inc/class-theme-membership-settings.php:589
+#: inc/class-theme-membership-settings.php:598
 msgid "Add tag"
 msgstr "Lägg till tagg"
 
-#: inc/class-theme-membership-settings.php:605
-#: inc/class-theme-membership-settings.php:606
+#: inc/class-theme-membership-settings.php:614
+#: inc/class-theme-membership-settings.php:615
 msgid "New tag"
 msgstr "Ny tagg"
 
-#: inc/class-theme-membership-settings.php:606
+#: inc/class-theme-membership-settings.php:615
 msgid "Same as Swedish"
 msgstr "Samma som svenska"
 
-#: inc/class-theme-membership-settings.php:607
+#: inc/class-theme-membership-settings.php:616
 msgid "Remove tag"
 msgstr "Ta bort tagg"
 
-#: inc/class-theme-membership-settings.php:625
+#: inc/class-theme-membership-settings.php:634
 msgid ""
 "These tags are not used. A name may only have a–z, 0–9 and _, and each name "
 "can be used once; school is built in."
@@ -735,172 +784,172 @@ msgstr ""
 "De här taggarna används inte. Ett namn får bara innehålla a–z, 0–9 och _, "
 "och varje namn kan användas en gång; school är inbyggt."
 
-#: inc/class-theme-membership-settings.php:628
+#: inc/class-theme-membership-settings.php:637
 msgid "(no name)"
 msgstr "(inget namn)"
 
-#: inc/class-theme-membership.php:118 inc/class-theme-membership.php:122
+#: inc/class-theme-membership.php:122 inc/class-theme-membership.php:126
 msgid "Membership requests"
 msgstr "Medlemsförfrågningar"
 
-#: inc/class-theme-membership.php:119
+#: inc/class-theme-membership.php:123
 msgid "Membership request"
 msgstr "Medlemsförfrågan"
 
-#: inc/class-theme-membership.php:120
+#: inc/class-theme-membership.php:124
 msgid "Membership"
 msgstr "Medlemskap"
 
-#: inc/class-theme-membership.php:121
+#: inc/class-theme-membership.php:125
 msgid "View request"
 msgstr "Visa förfrågan"
 
-#: inc/class-theme-membership.php:123
+#: inc/class-theme-membership.php:127
 msgid "Search requests"
 msgstr "Sök förfrågningar"
 
-#: inc/class-theme-membership.php:124
+#: inc/class-theme-membership.php:128
 msgid "No requests."
 msgstr "Inga förfrågningar."
 
-#: inc/class-theme-membership.php:228
+#: inc/class-theme-membership.php:232
 msgid "School chess"
 msgstr "Skolschack"
 
-#: inc/class-theme-membership.php:230
+#: inc/class-theme-membership.php:234
 msgid "Club chess"
 msgstr "Klubbschack"
 
-#: inc/class-theme-membership.php:232
+#: inc/class-theme-membership.php:236
 msgid "Adult member"
 msgstr "Vuxen medlem"
 
-#: inc/class-theme-membership.php:234
+#: inc/class-theme-membership.php:238
 msgid "Senior (retired)"
 msgstr "Pensionär"
 
-#: inc/class-theme-membership.php:246
+#: inc/class-theme-membership.php:250
 msgid "Leave"
 msgstr "Utträde"
 
-#: inc/class-theme-membership.php:247
+#: inc/class-theme-membership.php:251
 msgid "Application"
 msgstr "Anmälan"
 
-#: inc/class-theme-membership.php:407
+#: inc/class-theme-membership.php:411
 msgid "Could not save your request. Please try again."
 msgstr "Kunde inte spara din förfrågan. Försök igen."
 
-#: inc/class-theme-membership.php:507
+#: inc/class-theme-membership.php:514
 msgid "Enter the street address."
 msgstr "Fyll i gatuadress."
 
-#: inc/class-theme-membership.php:510
+#: inc/class-theme-membership.php:517
 msgid "The postal code should be five digits, e.g. 123 45."
 msgstr "Postnumret ska vara fem siffror, t.ex. 123 45."
 
-#: inc/class-theme-membership.php:513
+#: inc/class-theme-membership.php:520
 msgid "Enter the city."
 msgstr "Fyll i ort."
 
-#: inc/class-theme-membership.php:527
+#: inc/class-theme-membership.php:534
 msgid "Unknown kind of request."
 msgstr "Okänd typ av förfrågan."
 
-#: inc/class-theme-membership.php:530
+#: inc/class-theme-membership.php:537
 msgid "Choose a category."
 msgstr "Välj en kategori."
 
-#: inc/class-theme-membership.php:533
+#: inc/class-theme-membership.php:540
 msgid "Enter a first name."
 msgstr "Fyll i förnamn."
 
-#: inc/class-theme-membership.php:536
+#: inc/class-theme-membership.php:543
 msgid "Enter a last name."
 msgstr "Fyll i efternamn."
 
-#: inc/class-theme-membership.php:548
+#: inc/class-theme-membership.php:556
 msgid "Enter the parent's or guardian's name."
 msgstr "Fyll i vårdnadshavarens namn."
 
-#: inc/class-theme-membership.php:551
+#: inc/class-theme-membership.php:559
 msgid "Enter a valid email address."
 msgstr "Ange en giltig e-postadress."
 
-#: inc/class-theme-membership.php:556 inc/class-theme-membership.php:578
+#: inc/class-theme-membership.php:564 inc/class-theme-membership.php:586
 msgid "Enter a valid phone number or leave the field empty."
 msgstr "Ange ett giltigt telefonnummer eller lämna fältet tomt."
 
-#: inc/class-theme-membership.php:572
+#: inc/class-theme-membership.php:580
 msgid "Enter the second parent's or guardian's name."
 msgstr "Fyll i den andra vårdnadshavarens namn."
 
-#: inc/class-theme-membership.php:591
+#: inc/class-theme-membership.php:599
 msgid "Choose a school."
 msgstr "Välj en skola."
 
-#: inc/class-theme-membership.php:594
+#: inc/class-theme-membership.php:602
 msgid "Enter the grade or class."
 msgstr "Fyll i årskurs eller klass."
 
-#: inc/class-theme-membership.php:672
+#: inc/class-theme-membership.php:680
 msgid "Enter the date of birth."
 msgstr "Fyll i födelsedatum."
 
-#: inc/class-theme-membership.php:675
+#: inc/class-theme-membership.php:683
 msgid "Write the date of birth as YYYY-MM-DD, YYYYMMDD or YYMMDD."
 msgstr "Skriv födelsedatum som ÅÅÅÅ-MM-DD, ÅÅÅÅMMDD eller ÅÅMMDD."
 
-#: inc/class-theme-membership.php:678 inc/class-theme-membership.php:698
+#: inc/class-theme-membership.php:686 inc/class-theme-membership.php:706
 msgid "That date does not exist. Check the year, month and day."
 msgstr "Det datumet finns inte. Kontrollera år, månad och dag."
 
-#: inc/class-theme-membership.php:692
+#: inc/class-theme-membership.php:700
 msgid "Enter the personal identity number."
 msgstr "Fyll i personnummer."
 
-#: inc/class-theme-membership.php:695
+#: inc/class-theme-membership.php:703
 msgid "Write the personal identity number as YYYYMMDD-NNNN or YYMMDD-NNNN."
 msgstr "Skriv personnumret som ÅÅÅÅMMDD-NNNN eller ÅÅMMDD-NNNN."
 
-#: inc/class-theme-membership.php:701
+#: inc/class-theme-membership.php:709
 msgid ""
 "That personal identity number does not look right. Check it and try again."
 msgstr "Personnumret stämmer inte. Kontrollera det och försök igen."
 
-#: inc/class-theme-membership.php:822 inc/class-theme-membership.php:1298
+#: inc/class-theme-membership.php:832 inc/class-theme-membership.php:1343
 msgid "Type"
 msgstr "Typ"
 
-#: inc/class-theme-membership.php:829
+#: inc/class-theme-membership.php:839
 msgid "Email (parent or guardian)"
 msgstr "E-post (vårdnadshavare)"
 
-#: inc/class-theme-membership.php:833
+#: inc/class-theme-membership.php:843
 msgid "Phone"
 msgstr "Telefon"
 
-#: inc/class-theme-membership.php:834
+#: inc/class-theme-membership.php:844
 msgid "Address"
 msgstr "Adress"
 
-#: inc/class-theme-membership.php:835
+#: inc/class-theme-membership.php:845
 msgid "Parent or guardian 2"
 msgstr "Vårdnadshavare 2"
 
-#: inc/class-theme-membership.php:836
+#: inc/class-theme-membership.php:846
 msgid "Email (parent or guardian 2)"
 msgstr "E-post (vårdnadshavare 2)"
 
-#: inc/class-theme-membership.php:837
+#: inc/class-theme-membership.php:847
 msgid "Phone (parent or guardian 2)"
 msgstr "Telefon (vårdnadshavare 2)"
 
-#: inc/class-theme-membership.php:838
+#: inc/class-theme-membership.php:848
 msgid "Address (parent or guardian 2)"
 msgstr "Adress (vårdnadshavare 2)"
 
-#: inc/class-theme-membership.php:854
+#: inc/class-theme-membership.php:864
 msgid ""
 "The form does not verify who sent it. Compare name, date of birth and email "
 "with the member register, and confirm with the member (or guardian) using "
@@ -914,159 +963,166 @@ msgstr ""
 "det här mejlet. Stämmer något inte, eller känner medlemmen inte till "
 "begäran: ta inte bort medlemmen. Markera ändå förfrågan som hanterad."
 
-#: inc/class-theme-membership.php:878
+#: inc/class-theme-membership.php:890
+msgid ""
+"The member is under 18 and sent this request themselves, according to the "
+"form. Consider contacting a parent or guardian, using the contact details in "
+"the member register."
+msgstr "Medlemmen är under 18 år och har enligt formuläret skickat begäran själv. Överväg att kontakta en vårdnadshavare via kontaktuppgifterna i medlemsregistret."
+
+#: inc/class-theme-membership.php:914
 msgid "Note: this person used the site in English. Please reply in English."
 msgstr ""
 "Obs: personen använde webbplatsen på engelska. Svara gärna på engelska."
 
-#: inc/class-theme-membership.php:917
+#: inc/class-theme-membership.php:953
 msgid "Shown in the request in the admin"
 msgstr "Visas i förfrågan i adminpanelen"
 
-#: inc/class-theme-membership.php:937
+#: inc/class-theme-membership.php:973
 msgid "New request to leave via the website form."
 msgstr "Ny begäran om utträde via webbplatsens formulär."
 
-#: inc/class-theme-membership.php:938
+#: inc/class-theme-membership.php:974
 msgid "New application via the website form."
 msgstr "Ny anmälan via webbplatsens formulär."
 
-#: inc/class-theme-membership.php:948
+#: inc/class-theme-membership.php:984
 msgid "Details from the form"
 msgstr "Uppgifter från formuläret"
 
-#: inc/class-theme-membership.php:952
+#: inc/class-theme-membership.php:988
 msgid "Check before removing anyone"
 msgstr "Kontrollera innan du tar bort någon"
 
-#: inc/class-theme-membership.php:956
+#: inc/class-theme-membership.php:996
 msgid "Open the request"
 msgstr "Öppna förfrågan"
 
-#: inc/class-theme-membership.php:957
+#: inc/class-theme-membership.php:997
 msgid "Mark it handled once the member register has been updated."
 msgstr "Markera den som hanterad när ändringen är gjord i medlemsregistret."
 
 #. translators: %s: site name.
-#: inc/class-theme-membership.php:996
+#: inc/class-theme-membership.php:1036
 #, php-format
 msgid "We have received your request to leave – %s"
 msgstr "Vi har tagit emot din begäran om utträde – %s"
 
 #. translators: %s: site name.
-#: inc/class-theme-membership.php:998
+#: inc/class-theme-membership.php:1038
 #, php-format
 msgid "Thank you! We have received your request to leave %s."
 msgstr "Tack! Vi har tagit emot din begäran om utträde ur %s."
 
 #. translators: %s: site name.
-#: inc/class-theme-membership.php:1001
+#: inc/class-theme-membership.php:1041
 #, php-format
 msgid "We have received your application – %s"
 msgstr "Vi har tagit emot din anmälan – %s"
 
 #. translators: 1: membership category, 2: site name.
-#: inc/class-theme-membership.php:1003
+#: inc/class-theme-membership.php:1043
 #, php-format
 msgid "Thank you! We have received your application for %1$s at %2$s."
 msgstr "Tack! Vi har tagit emot din anmälan till %1$s hos %2$s."
 
-#: inc/class-theme-membership.php:1008
+#: inc/class-theme-membership.php:1048
 msgid "We will be in touch once we have handled it."
 msgstr "Vi hör av oss när vi har behandlat den."
 
-#: inc/class-theme-membership.php:1009
+#: inc/class-theme-membership.php:1049
 msgid ""
 "This is an automatic message. If you have any questions, just reply to it."
 msgstr ""
 "Det här är ett automatiskt meddelande. Har du frågor kan du svara på det."
 
-#: inc/class-theme-membership.php:1061 inc/class-theme-membership.php:1297
+#: inc/class-theme-membership.php:1101 inc/class-theme-membership.php:1342
 msgid "Request"
 msgstr "Förfrågan"
 
-#: inc/class-theme-membership.php:1069 inc/class-theme-membership.php:1301
+#: inc/class-theme-membership.php:1109 inc/class-theme-membership.php:1346
 msgid "Status"
 msgstr "Status"
 
-#: inc/class-theme-membership.php:1126 inc/class-theme-membership.php:1303
+#: inc/class-theme-membership.php:1166 inc/class-theme-membership.php:1348
 msgid "Received"
 msgstr "Mottagen"
 
-#: inc/class-theme-membership.php:1136
+#: inc/class-theme-membership.php:1176
 msgid "Info letter sent"
 msgstr "Skickat infobrev"
 
 #. translators: %s: date and time the letter was last saved before it was sent.
-#: inc/class-theme-membership.php:1143
+#: inc/class-theme-membership.php:1183
 #, php-format
 msgid "(the version saved %s; edited since)"
 msgstr "(versionen sparad %s; ändrad sedan dess)"
 
-#: inc/class-theme-membership.php:1147
+#: inc/class-theme-membership.php:1187
 msgid "A letter that has since been deleted"
 msgstr "Ett brev som har tagits bort sedan dess"
 
-#: inc/class-theme-membership.php:1185 inc/class-theme-membership.php:1336
+#: inc/class-theme-membership.php:1225 inc/class-theme-membership.php:1381
 msgctxt "request status"
 msgid "New"
 msgstr "Ny"
 
-#: inc/class-theme-membership.php:1189 inc/class-theme-membership.php:1368
+#: inc/class-theme-membership.php:1234 inc/class-theme-membership.php:1413
 msgid "Mark as handled"
 msgstr "Markera som hanterad"
 
-#: inc/class-theme-membership.php:1197 inc/class-theme-membership.php:1334
+#: inc/class-theme-membership.php:1242 inc/class-theme-membership.php:1379
 msgctxt "request status"
 msgid "Handled"
 msgstr "Hanterad"
 
 #. translators: %s: user display name.
-#: inc/class-theme-membership.php:1202
+#: inc/class-theme-membership.php:1247
 #, php-format
 msgid "by %s"
 msgstr "av %s"
 
-#: inc/class-theme-membership.php:1206 inc/class-theme-membership.php:1368
+#: inc/class-theme-membership.php:1251 inc/class-theme-membership.php:1413
 msgid "Mark as new again"
 msgstr "Markera som ny igen"
 
-#: inc/class-theme-membership.php:1207
+#: inc/class-theme-membership.php:1252
 msgid "Delete the request (Move to Trash) once it is no longer needed."
 msgstr ""
 "Ta bort förfrågan (Flytta till papperskorgen) när den inte behövs längre."
 
-#: inc/class-theme-membership.php:1219
+#: inc/class-theme-membership.php:1264
 msgid "You are not allowed to change this request."
 msgstr "Du har inte behörighet att ändra den här förfrågan."
 
-#: inc/class-theme-membership.php:1360
+#: inc/class-theme-membership.php:1405
 msgid "View"
 msgstr "Visa"
 
-#: inc/class-theme-membership.php:1402
+#: inc/class-theme-membership.php:1447
 msgid "All categories"
 msgstr "Alla kategorier"
 
-#: inc/class-theme-membership.php:1410
+#: inc/class-theme-membership.php:1455
 msgid "All schools"
 msgstr "Alla skolor"
 
-#: inc/class-theme-membership.php:1431
+#: inc/class-theme-membership.php:1476
 msgid "All statuses"
 msgstr "Alla statusar"
 
-#: inc/class-theme-membership.php:1432
+#: inc/class-theme-membership.php:1477
 msgctxt "request filter"
 msgid "New"
 msgstr "Nya"
 
-#: inc/class-theme-membership.php:1433
+#: inc/class-theme-membership.php:1478
 msgctxt "request filter"
 msgid "Handled"
 msgstr "Hanterade"
 
-#: inc/class-theme-membership.php:1436
+#: inc/class-theme-membership.php:1481
 msgid "All types"
 msgstr "Alla typer"
 

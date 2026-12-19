@@ -8,6 +8,13 @@
  * nor submitted); view.js switches them as the category changes. When the
  * block fixes the category, the right groups are rendered visible here.
  *
+ * With the variant "choice" the visitor picks join or leave in the form. Both
+ * kinds are then rendered, marked data-kind="<kind>", and view.js shows the
+ * chosen one the same way. Join is preselected.
+ *
+ * A leave request is for the visitor ("self", preselected) or for their child.
+ * What differs between the two is marked data-who="<self|child>".
+ *
  * Labels are translated server-side (respecting the visitor's cookie locale);
  * the messages view.js needs are passed as data-* attributes. Headings and
  * introductions are ordinary heading / paragraph blocks placed around this one.
@@ -19,11 +26,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$variant = in_array( $attributes['variant'] ?? 'join', Rockaden_Theme_Membership::KINDS, true ) ? (string) $attributes['variant'] : 'join';
-$is_join = 'join' === $variant;
+$variant = (string) ( $attributes['variant'] ?? 'join' );
+$choice  = 'choice' === $variant;
+// The kinds this form can send, and the one it starts out as.
+$kinds = $choice ? Rockaden_Theme_Membership::KINDS : [ 'leave' === $variant ? 'leave' : 'join' ];
+$kind  = $choice ? 'join' : $kinds[0];
 // Only a join request has a category: a member is in exactly one, which the
 // club's register already knows, so the leave form does not ask.
-$fixed   = $is_join && in_array( $attributes['category'] ?? '', Rockaden_Theme_Membership::CATEGORIES, true ) ? (string) $attributes['category'] : '';
+$fixed   = in_array( 'join', $kinds, true ) && in_array( $attributes['category'] ?? '', Rockaden_Theme_Membership::CATEGORIES, true ) ? (string) $attributes['category'] : '';
 $use_pnr = Rockaden_Theme_Membership::uses_personnummer();
 $schools = Rockaden_Theme_Membership::schools();
 $uid     = wp_unique_id( 'rc-mr-' );
@@ -42,6 +52,31 @@ $group_attrs = static function ( array $categories ) use ( $fixed ): void {
 };
 
 /**
+ * Print the attributes of a fieldset that belongs to one kind of request:
+ * data-kind, plus hidden + disabled unless the form starts out as that kind.
+ *
+ * @param string $for_kind Kind the fieldset belongs to.
+ */
+$kind_attrs = static function ( string $for_kind ) use ( $kind ): void {
+	echo ' data-kind="' . esc_attr( $for_kind ) . '"';
+	if ( $for_kind !== $kind ) {
+		echo ' hidden disabled';
+	}
+};
+
+/**
+ * Print a text that differs between join and leave: one span per kind the
+ * form can send, with only the current one visible.
+ *
+ * @param array<string, string> $texts Kind => translated text.
+ */
+$kind_text = static function ( array $texts ) use ( $kinds, $kind ): void {
+	foreach ( $kinds as $for_kind ) {
+		echo '<span data-kind="' . esc_attr( $for_kind ) . '"' . ( $for_kind === $kind ? '' : ' hidden' ) . '>' . esc_html( $texts[ $for_kind ] ) . '</span>';
+	}
+};
+
+/**
  * The marker on a required field's label. Hidden from assistive technology,
  * which already announces the input's own required attribute.
  */
@@ -50,22 +85,59 @@ $required_marker = static function (): void {
 };
 
 /**
+ * Print the attributes of a fieldset that belongs to one answer to "Who is
+ * leaving?". Starts out as "self".
+ *
+ * @param string $who 'self' or 'child'.
+ */
+$who_attrs = static function ( string $who ): void {
+	echo ' data-who="' . esc_attr( $who ) . '"';
+	if ( 'self' !== $who ) {
+		echo ' hidden disabled';
+	}
+};
+
+/**
+ * A label for a field about the member, worded for a child when a guardian
+ * asks to leave on their behalf. A form that cannot send a leave request only
+ * needs the ordinary wording.
+ *
+ * @param string $own   Label when the member fills in the form, and when joining.
+ * @param string $child Label when a guardian does.
+ * @return string|array<string, string>
+ */
+$member_label = static function ( string $own, string $child ) use ( $kinds ) {
+	return in_array( 'leave', $kinds, true )
+		? [
+			'self'  => $own,
+			'child' => $child,
+		]
+		: $own;
+};
+
+/**
  * One labelled input. $id_suffix keeps ids unique when the same field name
  * appears in two groups (only one of which is ever enabled).
  *
- * @param string               $name      Field name (matches the REST param).
- * @param string               $label     Visible label.
- * @param array<string, mixed> $input     Extra input attributes (true = bare attribute).
- * @param string               $hint      Optional hint below the input.
- * @param string               $id_suffix Optional id suffix.
+ * @param string                       $name      Field name (matches the REST param).
+ * @param string|array<string, string> $label     Visible label, or one per data-who (see $member_label).
+ * @param array<string, mixed>         $input     Extra input attributes (true = bare attribute).
+ * @param string                       $hint      Optional hint below the input.
+ * @param string                       $id_suffix Optional id suffix.
  */
-$field = static function ( string $name, string $label, array $input = [], string $hint = '', string $id_suffix = '' ) use ( $uid, $required_marker ): void {
+$field = static function ( string $name, $label, array $input = [], string $hint = '', string $id_suffix = '' ) use ( $uid, $required_marker ): void {
 	$id = $uid . '-' . $name . $id_suffix;
 	?>
 	<p class="rockaden-membership__field">
 		<label for="<?php echo esc_attr( $id ); ?>">
 			<?php
-			echo esc_html( $label );
+			if ( is_array( $label ) ) {
+				foreach ( $label as $who => $text ) {
+					echo '<span data-who="' . esc_attr( $who ) . '"' . ( 'self' === $who ? '' : ' hidden' ) . '>' . esc_html( $text ) . '</span>';
+				}
+			} else {
+				echo esc_html( $label );
+			}
 			if ( ! empty( $input['required'] ) ) {
 				$required_marker();
 			}
@@ -151,33 +223,67 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 		data-context-url="<?php echo esc_url( rest_url( 'rockaden/v1/member-requests/context' ) ); ?>"
 		data-submit-url="<?php echo esc_url( rest_url( 'rockaden/v1/member-requests' ) ); ?>"
 		data-sending="<?php esc_attr_e( 'Sending…', 'rockaden-theme' ); ?>"
-		data-success="<?php echo esc_attr( $is_join ? __( 'Thank you! We have received your application and sent a confirmation to your email. We will be in touch once we have reviewed it.', 'rockaden-theme' ) : __( 'Thank you! We have received your request to leave and sent a confirmation to your email. We will be in touch before anything changes.', 'rockaden-theme' ) ); ?>"
+		data-success-join="<?php esc_attr_e( 'Thank you! We have received your application and sent a confirmation to your email. We will be in touch once we have reviewed it.', 'rockaden-theme' ); ?>"
+		data-success-leave="<?php esc_attr_e( 'Thank you! We have received your request to leave and sent a confirmation to your email. We will be in touch before anything changes.', 'rockaden-theme' ); ?>"
 		data-error="<?php esc_attr_e( 'Something went wrong. Please try again.', 'rockaden-theme' ); ?>"
-		<?php if ( ! $is_join ) : ?>
+		<?php if ( in_array( 'leave', $kinds, true ) ) : ?>
 			data-confirm-fallback="<?php esc_attr_e( 'Send the request to leave?', 'rockaden-theme' ); ?>"
 		<?php endif; ?>
 	>
-		<input type="hidden" name="kind" value="<?php echo esc_attr( $variant ); ?>" />
+		<?php if ( ! $choice ) : ?>
+			<input type="hidden" name="kind" value="<?php echo esc_attr( $kind ); ?>" />
+		<?php endif; ?>
 		<input type="hidden" name="locale" value="<?php echo esc_attr( Rockaden_Theme_I18n::current_locale() ); ?>" />
 
 		<p class="rockaden-membership__legend-note">
 			<span aria-hidden="true">*</span> <?php esc_html_e( 'Required field', 'rockaden-theme' ); ?>
 		</p>
 
-		<?php if ( ! $is_join ) : ?>
-			<?php // No category on a leave request: see $fixed above. ?>
-		<?php elseif ( '' !== $fixed ) : ?>
-			<input type="hidden" name="category" value="<?php echo esc_attr( $fixed ); ?>" />
-		<?php else : ?>
-			<p class="rockaden-membership__field">
-				<label for="<?php echo esc_attr( $uid ); ?>-category"><?php esc_html_e( 'Category', 'rockaden-theme' ); ?><?php $required_marker(); ?></label>
-				<select id="<?php echo esc_attr( $uid ); ?>-category" name="category" required>
-					<option value=""><?php esc_html_e( 'Choose…', 'rockaden-theme' ); ?></option>
-					<?php foreach ( Rockaden_Theme_Membership::CATEGORIES as $category ) : ?>
-						<option value="<?php echo esc_attr( $category ); ?>"><?php echo esc_html( Rockaden_Theme_Membership::category_label( $category ) ); ?></option>
-					<?php endforeach; ?>
-				</select>
-			</p>
+		<?php if ( $choice ) : ?>
+			<fieldset class="rockaden-membership__group rockaden-membership__choice">
+				<legend><?php esc_html_e( 'What would you like to do?', 'rockaden-theme' ); ?></legend>
+				<label>
+					<input type="radio" name="kind" value="join" checked />
+					<?php esc_html_e( 'Join the club', 'rockaden-theme' ); ?>
+				</label>
+				<label>
+					<input type="radio" name="kind" value="leave" />
+					<?php esc_html_e( 'Leave the club', 'rockaden-theme' ); ?>
+				</label>
+			</fieldset>
+		<?php endif; ?>
+
+		<?php // No category on a leave request: see $fixed above. ?>
+		<?php if ( in_array( 'join', $kinds, true ) ) : ?>
+			<fieldset class="rockaden-membership__kind"<?php $kind_attrs( 'join' ); ?>>
+			<?php if ( '' !== $fixed ) : ?>
+				<input type="hidden" name="category" value="<?php echo esc_attr( $fixed ); ?>" />
+			<?php else : ?>
+				<p class="rockaden-membership__field">
+					<label for="<?php echo esc_attr( $uid ); ?>-category"><?php esc_html_e( 'Category', 'rockaden-theme' ); ?><?php $required_marker(); ?></label>
+					<select id="<?php echo esc_attr( $uid ); ?>-category" name="category" required>
+						<option value=""><?php esc_html_e( 'Choose…', 'rockaden-theme' ); ?></option>
+						<?php foreach ( Rockaden_Theme_Membership::CATEGORIES as $category ) : ?>
+							<option value="<?php echo esc_attr( $category ); ?>"><?php echo esc_html( Rockaden_Theme_Membership::category_label( $category ) ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</p>
+			<?php endif; ?>
+			</fieldset>
+		<?php endif; ?>
+
+		<?php if ( in_array( 'leave', $kinds, true ) ) : ?>
+			<fieldset class="rockaden-membership__group rockaden-membership__choice"<?php $kind_attrs( 'leave' ); ?>>
+				<legend><?php esc_html_e( 'Who is leaving?', 'rockaden-theme' ); ?></legend>
+				<label>
+					<input type="radio" name="leave_for" value="self" checked />
+					<?php esc_html_e( 'Myself', 'rockaden-theme' ); ?>
+				</label>
+				<label>
+					<input type="radio" name="leave_for" value="child" />
+					<?php esc_html_e( 'My child', 'rockaden-theme' ); ?>
+				</label>
+			</fieldset>
 		<?php endif; ?>
 
 		<?php // No heading here: the page around the form says who it is for. ?>
@@ -186,7 +292,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 				<?php
 				$field(
 					'first_name',
-					__( 'First name', 'rockaden-theme' ),
+					$member_label( __( 'First name', 'rockaden-theme' ), __( 'Child\'s first name', 'rockaden-theme' ) ),
 					[
 						'required'  => true,
 						'maxlength' => 100,
@@ -194,7 +300,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 				);
 				$field(
 					'last_name',
-					__( 'Last name', 'rockaden-theme' ),
+					$member_label( __( 'Last name', 'rockaden-theme' ), __( 'Child\'s last name', 'rockaden-theme' ) ),
 					[
 						'required'  => true,
 						'maxlength' => 100,
@@ -206,7 +312,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 			if ( $use_pnr ) {
 				$field(
 					'personnummer',
-					__( 'Personal identity number', 'rockaden-theme' ),
+					$member_label( __( 'Personal identity number', 'rockaden-theme' ), __( 'Child\'s personal identity number', 'rockaden-theme' ) ),
 					[
 						'required'     => true,
 						'maxlength'    => 15,
@@ -218,7 +324,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 			} else {
 				$field(
 					'birthdate',
-					__( 'Date of birth', 'rockaden-theme' ),
+					$member_label( __( 'Date of birth', 'rockaden-theme' ), __( 'Child\'s date of birth', 'rockaden-theme' ) ),
 					[
 						'required'     => true,
 						'maxlength'    => 10,
@@ -231,7 +337,8 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 			?>
 		</div>
 
-		<?php if ( $is_join ) : ?>
+		<?php if ( in_array( 'join', $kinds, true ) ) : ?>
+			<fieldset class="rockaden-membership__kind"<?php $kind_attrs( 'join' ); ?>>
 			<fieldset class="rockaden-membership__group"<?php $group_attrs( [ 'skolschack' ] ); ?>>
 				<legend><?php esc_html_e( 'School', 'rockaden-theme' ); ?></legend>
 				<div class="rockaden-membership__row">
@@ -386,19 +493,45 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 				</div>
 				<?php $address_fields( '', '', true ); ?>
 			</fieldset>
-		<?php else : ?>
-			<?php
-			$field(
-				'email',
-				__( 'Email', 'rockaden-theme' ),
-				[
-					'type'         => 'email',
-					'required'     => true,
-					'autocomplete' => 'email',
-				],
-				__( 'We will send a confirmation here.', 'rockaden-theme' )
-			);
-			?>
+			</fieldset>
+		<?php endif; ?>
+
+		<?php if ( in_array( 'leave', $kinds, true ) ) : ?>
+			<fieldset class="rockaden-membership__kind"<?php $kind_attrs( 'leave' ); ?>>
+				<?php foreach ( [ 'self', 'child' ] as $who ) : ?>
+					<fieldset class="rockaden-membership__group"<?php $who_attrs( $who ); ?>>
+						<?php
+						if ( 'child' === $who ) :
+							?>
+							<legend><?php esc_html_e( 'Parent or guardian', 'rockaden-theme' ); ?></legend>
+							<?php
+							$field(
+								'guardian_name',
+								__( 'Name', 'rockaden-theme' ),
+								[
+									'required'     => true,
+									'maxlength'    => 200,
+									'autocomplete' => 'name',
+								],
+								'',
+								'-leave'
+							);
+						endif;
+						$field(
+							'email',
+							__( 'Email', 'rockaden-theme' ),
+							[
+								'type'         => 'email',
+								'required'     => true,
+								'autocomplete' => 'email',
+							],
+							__( 'We will send a confirmation here.', 'rockaden-theme' ),
+							'-leave-' . $who
+						);
+					?>
+					</fieldset>
+				<?php endforeach; ?>
+			</fieldset>
 		<?php endif; ?>
 
 		<p class="rockaden-membership__field">
@@ -413,7 +546,14 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 		</div>
 
 		<button type="submit" class="rockaden-membership__submit" disabled>
-			<?php echo esc_html( $is_join ? __( 'Send application', 'rockaden-theme' ) : __( 'Send request', 'rockaden-theme' ) ); ?>
+			<?php
+			$kind_text(
+				[
+					'join'  => __( 'Send application', 'rockaden-theme' ),
+					'leave' => __( 'Send request', 'rockaden-theme' ),
+				]
+			);
+			?>
 		</button>
 		<p class="rockaden-membership__status" role="status" aria-live="polite"></p>
 	</form>
@@ -421,7 +561,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 	<?php
 	// Leave requests ask once more before sending. Outside the <form>: a
 	// dialog's buttons must not submit it, and forms cannot nest.
-	if ( ! $is_join ) :
+	if ( in_array( 'leave', $kinds, true ) ) :
 		?>
 		<dialog class="rockaden-membership__dialog rockaden-membership__confirm" aria-labelledby="<?php echo esc_attr( $uid ); ?>-confirm-title">
 			<h2 id="<?php echo esc_attr( $uid ); ?>-confirm-title" class="rockaden-membership__dialog-title"><?php esc_html_e( 'Send the request to leave?', 'rockaden-theme' ); ?></h2>
@@ -439,14 +579,22 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 	?>
 	<dialog class="rockaden-membership__dialog rockaden-membership__done" aria-labelledby="<?php echo esc_attr( $uid ); ?>-done-title">
 		<h2 id="<?php echo esc_attr( $uid ); ?>-done-title" class="rockaden-membership__dialog-title">
-			<?php echo esc_html( $is_join ? __( 'Thank you for your application!', 'rockaden-theme' ) : __( 'Thank you, we have received your request', 'rockaden-theme' ) ); ?>
+			<?php
+			$kind_text(
+				[
+					'join'  => __( 'Thank you for your application!', 'rockaden-theme' ),
+					'leave' => __( 'Thank you, we have received your request', 'rockaden-theme' ),
+				]
+			);
+			?>
 		</h2>
 		<p>
 			<?php
-			echo esc_html(
-				$is_join
-					? __( 'A confirmation is on its way to your email. A person at the club reviews each application, so it may take a few days before we are in touch. Your membership starts once we have confirmed it.', 'rockaden-theme' )
-					: __( 'A confirmation is on its way to your email. A person at the club reviews each request, so it may take a few days. Your membership only ends once we have contacted you.', 'rockaden-theme' )
+			$kind_text(
+				[
+					'join'  => __( 'A confirmation is on its way to your email. A person at the club reviews each application, so it may take a few days before we are in touch. Your membership starts once we have confirmed it.', 'rockaden-theme' ),
+					'leave' => __( 'A confirmation is on its way to your email. A person at the club reviews each request, so it may take a few days. Your membership only ends once we have contacted you.', 'rockaden-theme' ),
+				]
 			);
 			?>
 		</p>
