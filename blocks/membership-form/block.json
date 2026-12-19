@@ -12,7 +12,7 @@
     "variant": {
       "type": "string",
       "default": "join",
-      "enum": ["join", "leave"]
+      "enum": ["join", "leave", "choice"]
     },
     "category": {
       "type": "string",

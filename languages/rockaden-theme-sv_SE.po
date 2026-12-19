@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Rockaden Theme\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/rockaden-wp\n"
-"POT-Creation-Date: 2026-12-11T10:47:21+00:00\n"
+"POT-Creation-Date: 2026-12-19T06:41:04+00:00\n"
 "PO-Revision-Date: 2026-05-26\n"
 "Language: sv_SE\n"
 "MIME-Version: 1.0\n"
@@ -43,7 +43,7 @@ msgstr "SK Rockaden"
 msgid "https://rockaden.se"
 msgstr "https://rockaden.se"
 
-#: blocks/feedback-form/render.php:40 blocks/membership-form/render.php:153
+#: blocks/feedback-form/render.php:40 blocks/membership-form/render.php:185
 msgid "Sending…"
 msgstr "Skickar…"
 
@@ -51,18 +51,18 @@ msgstr "Skickar…"
 msgid "Thanks! Your message has been sent."
 msgstr "Tack! Ditt meddelande har skickats."
 
-#: blocks/feedback-form/render.php:42 blocks/membership-form/render.php:155
+#: blocks/feedback-form/render.php:42 blocks/membership-form/render.php:188
 msgid "Something went wrong. Please try again."
 msgstr "Något gick fel. Försök igen."
 
-#: blocks/feedback-form/render.php:45 blocks/membership-form/render.php:276
-#: blocks/membership-form/render.php:322 inc/class-theme-feedback.php:214
+#: blocks/feedback-form/render.php:45 blocks/membership-form/render.php:329
+#: blocks/membership-form/render.php:375 inc/class-theme-feedback.php:214
 #: inc/class-theme-feedback.php:267 inc/class-theme-membership.php:824
 msgid "Name"
 msgstr "Namn"
 
-#: blocks/feedback-form/render.php:49 blocks/membership-form/render.php:288
-#: blocks/membership-form/render.php:369 blocks/membership-form/render.php:393
+#: blocks/feedback-form/render.php:49 blocks/membership-form/render.php:341
+#: blocks/membership-form/render.php:422 blocks/membership-form/render.php:450
 #: inc/class-theme-feedback.php:216 inc/class-theme-feedback.php:269
 #: inc/class-theme-feedback.php:288 inc/class-theme-membership.php:830
 #: inc/class-theme-membership.php:1300
@@ -78,7 +78,7 @@ msgstr "Valfritt – fyll i om du vill att vi ska kunna kontakta dig."
 msgid "Message"
 msgstr "Meddelande"
 
-#: blocks/feedback-form/render.php:60 blocks/membership-form/render.php:411
+#: blocks/feedback-form/render.php:60 blocks/membership-form/render.php:470
 msgid "Website"
 msgstr "Webbplats"
 
@@ -102,19 +102,19 @@ msgstr "Inga nyheter än."
 msgid "Read more"
 msgstr "Läs mer"
 
-#: blocks/membership-form/render.php:106
+#: blocks/membership-form/render.php:138
 msgid "Street address"
 msgstr "Gatuadress"
 
-#: blocks/membership-form/render.php:120
+#: blocks/membership-form/render.php:152
 msgid "Postal code"
 msgstr "Postnummer"
 
-#: blocks/membership-form/render.php:132
+#: blocks/membership-form/render.php:164
 msgid "City"
 msgstr "Ort"
 
-#: blocks/membership-form/render.php:154
+#: blocks/membership-form/render.php:186
 msgid ""
 "Thank you! We have received your application and sent a confirmation to your "
 "email. We will be in touch once we have reviewed it."
@@ -122,7 +122,7 @@ msgstr ""
 "Tack! Vi har tagit emot din anmälan och skickat en bekräftelse till din e-"
 "post. Vi hör av oss när vi har gått igenom den."
 
-#: blocks/membership-form/render.php:154
+#: blocks/membership-form/render.php:187
 msgid ""
 "Thank you! We have received your request to leave and sent a confirmation to "
 "your email. We will be in touch before anything changes."
@@ -130,104 +130,116 @@ msgstr ""
 "Tack! Vi har tagit emot din begäran om utträde och skickat en bekräftelse "
 "till din e-post. Vi hör av oss innan något ändras."
 
-#: blocks/membership-form/render.php:157 blocks/membership-form/render.php:427
+#: blocks/membership-form/render.php:190 blocks/membership-form/render.php:493
 msgid "Send the request to leave?"
 msgstr "Skicka begäran om utträde?"
 
-#: blocks/membership-form/render.php:164
+#: blocks/membership-form/render.php:199
 msgid "Required field"
 msgstr "Obligatoriskt fält"
 
-#: blocks/membership-form/render.php:173 inc/class-theme-membership.php:823
+#: blocks/membership-form/render.php:204
+msgid "What would you like to do?"
+msgstr "Vad vill du göra?"
+
+#: blocks/membership-form/render.php:207
+msgid "Join the club"
+msgstr "Bli medlem"
+
+#: blocks/membership-form/render.php:211
+msgid "Leave the club"
+msgstr "Begära utträde"
+
+#: blocks/membership-form/render.php:223 inc/class-theme-membership.php:823
 #: inc/class-theme-membership.php:1299
 msgid "Category"
 msgstr "Kategori"
 
-#: blocks/membership-form/render.php:175
+#: blocks/membership-form/render.php:225
 msgid "Choose…"
 msgstr "Välj…"
 
-#: blocks/membership-form/render.php:189
+#: blocks/membership-form/render.php:241
 msgid "First name"
 msgstr "Förnamn"
 
-#: blocks/membership-form/render.php:197
+#: blocks/membership-form/render.php:249
 msgid "Last name"
 msgstr "Efternamn"
 
-#: blocks/membership-form/render.php:209 inc/class-theme-membership.php:917
+#: blocks/membership-form/render.php:261 inc/class-theme-membership.php:917
 #: inc/class-theme-membership.php:1121
 msgid "Personal identity number"
 msgstr "Personnummer"
 
-#: blocks/membership-form/render.php:215
+#: blocks/membership-form/render.php:267
 msgid "YYYYMMDD-NNNN"
 msgstr "ÅÅÅÅMMDD-NNNN"
 
-#: blocks/membership-form/render.php:221 inc/class-theme-membership.php:825
+#: blocks/membership-form/render.php:273 inc/class-theme-membership.php:825
 msgid "Date of birth"
 msgstr "Födelsedatum"
 
-#: blocks/membership-form/render.php:227
+#: blocks/membership-form/render.php:279
 msgid "YYYY-MM-DD"
 msgstr "ÅÅÅÅ-MM-DD"
 
-#: blocks/membership-form/render.php:236 blocks/membership-form/render.php:240
-#: blocks/membership-form/render.php:252 inc/class-theme-info-letter.php:1032
+#: blocks/membership-form/render.php:289 blocks/membership-form/render.php:293
+#: blocks/membership-form/render.php:305 inc/class-theme-info-letter.php:1032
 #: inc/class-theme-membership.php:839
 msgid "School"
 msgstr "Skola"
 
-#: blocks/membership-form/render.php:242
+#: blocks/membership-form/render.php:295
 msgid "Choose a school…"
 msgstr "Välj skola…"
 
-#: blocks/membership-form/render.php:261 inc/class-theme-membership.php:840
+#: blocks/membership-form/render.php:314 inc/class-theme-membership.php:840
 msgid "Grade/class"
 msgstr "Årskurs/klass"
 
-#: blocks/membership-form/render.php:272 inc/class-theme-membership.php:826
+#: blocks/membership-form/render.php:325 inc/class-theme-membership.php:826
 msgid "Parent or guardian"
 msgstr "Vårdnadshavare"
 
-#: blocks/membership-form/render.php:299 blocks/membership-form/render.php:341
-#: blocks/membership-form/render.php:378
+#: blocks/membership-form/render.php:352 blocks/membership-form/render.php:394
+#: blocks/membership-form/render.php:431
 msgid "Phone (optional)"
 msgstr "Telefon (valfritt)"
 
-#: blocks/membership-form/render.php:318
+#: blocks/membership-form/render.php:371
 msgid "Add another parent or guardian"
 msgstr "Lägg till en vårdnadshavare till"
 
-#: blocks/membership-form/render.php:333
+#: blocks/membership-form/render.php:386
 msgid "Email (optional)"
 msgstr "E-post (valfritt)"
 
-#: blocks/membership-form/render.php:353
+#: blocks/membership-form/render.php:406
 msgid "Lives at a different address"
 msgstr "Bor på en annan adress"
 
-#: blocks/membership-form/render.php:364
+#: blocks/membership-form/render.php:417
 msgid "Contact details"
 msgstr "Kontaktuppgifter"
 
-#: blocks/membership-form/render.php:399
+#: blocks/membership-form/render.php:456
 msgid "We will send a confirmation here."
 msgstr "Vi skickar en bekräftelse hit."
 
-#: blocks/membership-form/render.php:405
+#: blocks/membership-form/render.php:464
 msgid "Message (optional)"
 msgstr "Meddelande (valfritt)"
 
-#: blocks/membership-form/render.php:416
+#: blocks/membership-form/render.php:478
 msgid "Send application"
 msgstr "Skicka anmälan"
 
-#: blocks/membership-form/render.php:416
+#: blocks/membership-form/render.php:479
 msgid "Send request"
 msgstr "Skicka begäran"
 
-#: blocks/membership-form/render.php:428
+#: blocks/membership-form/render.php:494
 msgid ""
 "The request goes to the club. The membership does not end until we have "
 "contacted you and confirmed it."
@@ -235,23 +247,23 @@ msgstr ""
 "Begäran skickas till klubben. Medlemskapet avslutas inte förrän vi har "
 "kontaktat dig och bekräftat den."
 
-#: blocks/membership-form/render.php:430
+#: blocks/membership-form/render.php:496
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: blocks/membership-form/render.php:431
+#: blocks/membership-form/render.php:497
 msgid "Yes, send the request"
 msgstr "Ja, skicka begäran"
 
-#: blocks/membership-form/render.php:442
+#: blocks/membership-form/render.php:511
 msgid "Thank you for your application!"
 msgstr "Tack för din anmälan!"
 
-#: blocks/membership-form/render.php:442
+#: blocks/membership-form/render.php:512
 msgid "Thank you, we have received your request"
 msgstr "Tack, vi har tagit emot din begäran"
 
-#: blocks/membership-form/render.php:448
+#: blocks/membership-form/render.php:521
 msgid ""
 "A confirmation is on its way to your email. A person at the club reviews "
 "each application, so it may take a few days before we are in touch. Your "
@@ -261,7 +273,7 @@ msgstr ""
 "klubben, så det kan dröja några dagar innan vi hör av oss. Medlemskapet "
 "börjar när vi har bekräftat det."
 
-#: blocks/membership-form/render.php:449
+#: blocks/membership-form/render.php:522
 msgid ""
 "A confirmation is on its way to your email. A person at the club reviews "
 "each request, so it may take a few days. Your membership only ends once we "
@@ -271,11 +283,11 @@ msgstr ""
 "klubben, så det kan dröja några dagar. Medlemskapet avslutas först när vi "
 "har kontaktat dig."
 
-#: blocks/membership-form/render.php:454
+#: blocks/membership-form/render.php:528
 msgid "Close"
 msgstr "Stäng"
 
-#: blocks/membership-form/render.php:458
+#: blocks/membership-form/render.php:532
 msgid "Please enable JavaScript to send the form."
 msgstr "Aktivera JavaScript för att skicka formuläret."
 

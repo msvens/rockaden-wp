@@ -23,7 +23,7 @@ class Rockaden_Theme_Membership {
 
 	public const POST_TYPE = 'rc_member_request';
 
-	/** Request kinds. Also the block's `variant` values. */
+	/** Request kinds. Also the block's `variant` values, besides `choice` (the visitor picks). */
 	public const KINDS = [ 'join', 'leave' ];
 
 	/** Membership categories, in display order. Stored as these slugs. */

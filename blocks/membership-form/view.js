@@ -1,7 +1,7 @@
 /**
  * Frontend script for the Membership Form block (rockaden/membership-form).
  *
- * No-build / vanilla ES5. Three jobs:
+ * No-build / vanilla ES5. Four jobs:
  *
  * 1. Fetch a fresh REST nonce on load (the page may come from a cache, so a
  *    nonce printed into it could be stale). Submitting stays disabled until
@@ -12,7 +12,10 @@
  * 2. Show the field groups for the chosen category. Each group carries
  *    data-for="<category slugs>"; groups that do not apply are hidden AND
  *    disabled, so the browser neither requires nor submits their inputs.
- * 3. Submit as JSON. The server is the one that validates: when it rejects a
+ * 3. Where the visitor chooses between join and leave, show what belongs to
+ *    the chosen kind: everything else marked data-kind is hidden, and its
+ *    fieldsets disabled. ?kind=leave in the address preselects leave.
+ * 4. Submit as JSON. The server is the one that validates: when it rejects a
  *    field it names it, and that field is marked and focused here.
  *
  * All text comes from data-* attributes or the server, translated in PHP.
@@ -27,6 +30,9 @@
 		var submit = form.querySelector( '.rockaden-membership__submit' );
 		var category = form.querySelector( 'select[name="category"]' );
 		var groups = form.querySelectorAll( '[data-for]' );
+		var kindRadios = form.querySelectorAll( 'input[type="radio"][name="kind"]' );
+		// On the block, not the form: the dialogs sit outside the form.
+		var kindParts = form.parentNode.querySelectorAll( '[data-kind]' );
 		var nonce = '';
 		var busy = false;
 
@@ -52,6 +58,45 @@
 			} );
 		}
 
+		function currentKind() {
+			var input = form.querySelector(
+				'input[type="hidden"][name="kind"], input[name="kind"]:checked'
+			);
+			return input ? input.value : 'join';
+		}
+
+		function selectKind( value ) {
+			Array.prototype.forEach.call( kindRadios, function ( radio ) {
+				radio.checked = radio.value === value;
+			} );
+			applyKind();
+		}
+
+		// The email input in use: each kind and category group has its own.
+		// :disabled also matches inputs inside a disabled fieldset, which the
+		// disabled property does not.
+		function activeEmail() {
+			return form.querySelector( '[name="email"]:not(:disabled)' );
+		}
+
+		function applyKind() {
+			var kind = currentKind();
+			var before = activeEmail();
+			var typed = before ? before.value : '';
+			Array.prototype.forEach.call( kindParts, function ( part ) {
+				var on = part.getAttribute( 'data-kind' ) === kind;
+				part.hidden = ! on;
+				if ( part.tagName === 'FIELDSET' ) {
+					part.disabled = ! on;
+				}
+			} );
+			// Switching kind should not lose an email already typed.
+			var after = activeEmail();
+			if ( after && after.value === '' ) {
+				after.value = typed;
+			}
+		}
+
 		function clearInvalid() {
 			Array.prototype.forEach.call(
 				form.querySelectorAll( '.is-invalid' ),
@@ -69,7 +114,7 @@
 			// Only an enabled input: the same name can exist in a hidden group.
 			var inputs = form.querySelectorAll( '[name="' + name + '"]' );
 			for ( var i = 0; i < inputs.length; i++ ) {
-				if ( ! inputs[ i ].disabled && inputs[ i ].type !== 'hidden' ) {
+				if ( ! inputs[ i ].matches( ':disabled' ) && inputs[ i ].type !== 'hidden' ) {
 					// A field inside the closed second-guardian section
 					// cannot be focused until the section is open.
 					var more = inputs[ i ].closest( 'details' );
@@ -99,6 +144,21 @@
 			} );
 			// Browsers restore form values on back/forward navigation.
 			applyCategory( category.value );
+		}
+
+		if ( kindRadios.length ) {
+			Array.prototype.forEach.call( kindRadios, function ( radio ) {
+				radio.addEventListener( 'change', function () {
+					clearInvalid();
+					setStatus( '' );
+					applyKind();
+				} );
+			} );
+			if ( /[?&]kind=leave(&|$)/.test( window.location.search ) ) {
+				selectKind( 'leave' );
+			} else {
+				applyKind();
+			}
 		}
 
 		// Second guardian's own address: shown and required only when ticked.
@@ -158,14 +218,16 @@
 			if ( busy || nonce === '' ) {
 				return;
 			}
-			var question = form.getAttribute( 'data-confirm-fallback' );
-			if ( useDialog ) {
-				dialog.showModal();
-				return;
-			}
-			// No <dialog> support: the browser's own confirm instead.
-			if ( question && ! window.confirm( question ) ) {
-				return;
+			if ( currentKind() === 'leave' ) {
+				if ( useDialog ) {
+					dialog.showModal();
+					return;
+				}
+				// No <dialog> support: the browser's own confirm instead.
+				var question = form.getAttribute( 'data-confirm-fallback' );
+				if ( question && ! window.confirm( question ) ) {
+					return;
+				}
 			}
 			send();
 		} );
@@ -174,6 +236,7 @@
 			if ( busy ) {
 				return;
 			}
+			var kind = currentKind();
 			busy = true;
 			submit.disabled = true;
 			clearInvalid();
@@ -206,6 +269,10 @@
 						if ( category ) {
 							applyCategory( '' );
 						}
+						// Stay on the kind just sent, so the thank-you text matches.
+						if ( kindRadios.length ) {
+							selectKind( kind );
+						}
 						applyOwnAddress();
 						Array.prototype.forEach.call(
 							form.querySelectorAll( 'details' ),
@@ -213,7 +280,7 @@
 								d.open = false;
 							}
 						);
-						setStatus( form.getAttribute( 'data-success' ) || '', 'success' );
+						setStatus( form.getAttribute( 'data-success-' + kind ) || '', 'success' );
 						submit.disabled = false;
 						if ( done ) {
 							done.showModal();

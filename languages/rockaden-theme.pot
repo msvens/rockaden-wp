@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T10:57:20+00:00\n"
+"POT-Creation-Date: 2026-12-19T06:41:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rockaden-theme\n"
@@ -40,7 +40,7 @@ msgid "https://rockaden.se"
 msgstr ""
 
 #: blocks/feedback-form/render.php:40
-#: blocks/membership-form/render.php:153
+#: blocks/membership-form/render.php:185
 msgid "Sending…"
 msgstr ""
 
@@ -49,13 +49,13 @@ msgid "Thanks! Your message has been sent."
 msgstr ""
 
 #: blocks/feedback-form/render.php:42
-#: blocks/membership-form/render.php:155
+#: blocks/membership-form/render.php:188
 msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: blocks/feedback-form/render.php:45
-#: blocks/membership-form/render.php:276
-#: blocks/membership-form/render.php:322
+#: blocks/membership-form/render.php:329
+#: blocks/membership-form/render.php:375
 #: inc/class-theme-feedback.php:214
 #: inc/class-theme-feedback.php:267
 #: inc/class-theme-membership.php:824
@@ -63,9 +63,9 @@ msgid "Name"
 msgstr ""
 
 #: blocks/feedback-form/render.php:49
-#: blocks/membership-form/render.php:288
-#: blocks/membership-form/render.php:369
-#: blocks/membership-form/render.php:393
+#: blocks/membership-form/render.php:341
+#: blocks/membership-form/render.php:422
+#: blocks/membership-form/render.php:450
 #: inc/class-theme-feedback.php:216
 #: inc/class-theme-feedback.php:269
 #: inc/class-theme-feedback.php:288
@@ -85,7 +85,7 @@ msgid "Message"
 msgstr ""
 
 #: blocks/feedback-form/render.php:60
-#: blocks/membership-form/render.php:411
+#: blocks/membership-form/render.php:470
 msgid "Website"
 msgstr ""
 
@@ -109,165 +109,177 @@ msgstr ""
 msgid "Read more"
 msgstr ""
 
-#: blocks/membership-form/render.php:106
+#: blocks/membership-form/render.php:138
 msgid "Street address"
 msgstr ""
 
-#: blocks/membership-form/render.php:120
+#: blocks/membership-form/render.php:152
 msgid "Postal code"
 msgstr ""
 
-#: blocks/membership-form/render.php:132
+#: blocks/membership-form/render.php:164
 msgid "City"
 msgstr ""
 
-#: blocks/membership-form/render.php:154
+#: blocks/membership-form/render.php:186
 msgid "Thank you! We have received your application and sent a confirmation to your email. We will be in touch once we have reviewed it."
 msgstr ""
 
-#: blocks/membership-form/render.php:154
+#: blocks/membership-form/render.php:187
 msgid "Thank you! We have received your request to leave and sent a confirmation to your email. We will be in touch before anything changes."
 msgstr ""
 
-#: blocks/membership-form/render.php:157
-#: blocks/membership-form/render.php:427
+#: blocks/membership-form/render.php:190
+#: blocks/membership-form/render.php:493
 msgid "Send the request to leave?"
 msgstr ""
 
-#: blocks/membership-form/render.php:164
+#: blocks/membership-form/render.php:199
 msgid "Required field"
 msgstr ""
 
-#: blocks/membership-form/render.php:173
+#: blocks/membership-form/render.php:204
+msgid "What would you like to do?"
+msgstr ""
+
+#: blocks/membership-form/render.php:207
+msgid "Join the club"
+msgstr ""
+
+#: blocks/membership-form/render.php:211
+msgid "Leave the club"
+msgstr ""
+
+#: blocks/membership-form/render.php:223
 #: inc/class-theme-membership.php:823
 #: inc/class-theme-membership.php:1299
 msgid "Category"
 msgstr ""
 
-#: blocks/membership-form/render.php:175
+#: blocks/membership-form/render.php:225
 msgid "Choose…"
 msgstr ""
 
-#: blocks/membership-form/render.php:189
+#: blocks/membership-form/render.php:241
 msgid "First name"
 msgstr ""
 
-#: blocks/membership-form/render.php:197
+#: blocks/membership-form/render.php:249
 msgid "Last name"
 msgstr ""
 
-#: blocks/membership-form/render.php:209
+#: blocks/membership-form/render.php:261
 #: inc/class-theme-membership.php:917
 #: inc/class-theme-membership.php:1121
 msgid "Personal identity number"
 msgstr ""
 
-#: blocks/membership-form/render.php:215
+#: blocks/membership-form/render.php:267
 msgid "YYYYMMDD-NNNN"
 msgstr ""
 
-#: blocks/membership-form/render.php:221
+#: blocks/membership-form/render.php:273
 #: inc/class-theme-membership.php:825
 msgid "Date of birth"
 msgstr ""
 
-#: blocks/membership-form/render.php:227
+#: blocks/membership-form/render.php:279
 msgid "YYYY-MM-DD"
 msgstr ""
 
-#: blocks/membership-form/render.php:236
-#: blocks/membership-form/render.php:240
-#: blocks/membership-form/render.php:252
+#: blocks/membership-form/render.php:289
+#: blocks/membership-form/render.php:293
+#: blocks/membership-form/render.php:305
 #: inc/class-theme-info-letter.php:1032
 #: inc/class-theme-membership.php:839
 msgid "School"
 msgstr ""
 
-#: blocks/membership-form/render.php:242
+#: blocks/membership-form/render.php:295
 msgid "Choose a school…"
 msgstr ""
 
-#: blocks/membership-form/render.php:261
+#: blocks/membership-form/render.php:314
 #: inc/class-theme-membership.php:840
 msgid "Grade/class"
 msgstr ""
 
-#: blocks/membership-form/render.php:272
+#: blocks/membership-form/render.php:325
 #: inc/class-theme-membership.php:826
 msgid "Parent or guardian"
 msgstr ""
 
-#: blocks/membership-form/render.php:299
-#: blocks/membership-form/render.php:341
-#: blocks/membership-form/render.php:378
+#: blocks/membership-form/render.php:352
+#: blocks/membership-form/render.php:394
+#: blocks/membership-form/render.php:431
 msgid "Phone (optional)"
 msgstr ""
 
-#: blocks/membership-form/render.php:318
+#: blocks/membership-form/render.php:371
 msgid "Add another parent or guardian"
 msgstr ""
 
-#: blocks/membership-form/render.php:333
+#: blocks/membership-form/render.php:386
 msgid "Email (optional)"
 msgstr ""
 
-#: blocks/membership-form/render.php:353
+#: blocks/membership-form/render.php:406
 msgid "Lives at a different address"
 msgstr ""
 
-#: blocks/membership-form/render.php:364
+#: blocks/membership-form/render.php:417
 msgid "Contact details"
 msgstr ""
 
-#: blocks/membership-form/render.php:399
+#: blocks/membership-form/render.php:456
 msgid "We will send a confirmation here."
 msgstr ""
 
-#: blocks/membership-form/render.php:405
+#: blocks/membership-form/render.php:464
 msgid "Message (optional)"
 msgstr ""
 
-#: blocks/membership-form/render.php:416
+#: blocks/membership-form/render.php:478
 msgid "Send application"
 msgstr ""
 
-#: blocks/membership-form/render.php:416
+#: blocks/membership-form/render.php:479
 msgid "Send request"
 msgstr ""
 
-#: blocks/membership-form/render.php:428
+#: blocks/membership-form/render.php:494
 msgid "The request goes to the club. The membership does not end until we have contacted you and confirmed it."
 msgstr ""
 
-#: blocks/membership-form/render.php:430
+#: blocks/membership-form/render.php:496
 msgid "Cancel"
 msgstr ""
 
-#: blocks/membership-form/render.php:431
+#: blocks/membership-form/render.php:497
 msgid "Yes, send the request"
 msgstr ""
 
-#: blocks/membership-form/render.php:442
+#: blocks/membership-form/render.php:511
 msgid "Thank you for your application!"
 msgstr ""
 
-#: blocks/membership-form/render.php:442
+#: blocks/membership-form/render.php:512
 msgid "Thank you, we have received your request"
 msgstr ""
 
-#: blocks/membership-form/render.php:448
+#: blocks/membership-form/render.php:521
 msgid "A confirmation is on its way to your email. A person at the club reviews each application, so it may take a few days before we are in touch. Your membership starts once we have confirmed it."
 msgstr ""
 
-#: blocks/membership-form/render.php:449
+#: blocks/membership-form/render.php:522
 msgid "A confirmation is on its way to your email. A person at the club reviews each request, so it may take a few days. Your membership only ends once we have contacted you."
 msgstr ""
 
-#: blocks/membership-form/render.php:454
+#: blocks/membership-form/render.php:528
 msgid "Close"
 msgstr ""
 
-#: blocks/membership-form/render.php:458
+#: blocks/membership-form/render.php:532
 msgid "Please enable JavaScript to send the form."
 msgstr ""
 
