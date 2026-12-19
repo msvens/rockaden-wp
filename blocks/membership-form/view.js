@@ -14,7 +14,9 @@
  *    disabled, so the browser neither requires nor submits their inputs.
  * 3. Where the visitor chooses between join and leave, show what belongs to
  *    the chosen kind: everything else marked data-kind is hidden, and its
- *    fieldsets disabled. ?kind=leave in the address preselects leave.
+ *    fieldsets disabled. ?kind=leave in the address preselects leave. The
+ *    same goes for data-who: whether a leave request is for the visitor
+ *    ("self") or their child.
  * 4. Submit as JSON. The server is the one that validates: when it rejects a
  *    field it names it, and that field is marked and focused here.
  *
@@ -33,6 +35,8 @@
 		var kindRadios = form.querySelectorAll( 'input[type="radio"][name="kind"]' );
 		// On the block, not the form: the dialogs sit outside the form.
 		var kindParts = form.parentNode.querySelectorAll( '[data-kind]' );
+		var whoRadios = form.querySelectorAll( '[name="leave_for"]' );
+		var whoParts = form.querySelectorAll( '[data-who]' );
 		var nonce = '';
 		var busy = false;
 
@@ -69,7 +73,7 @@
 			Array.prototype.forEach.call( kindRadios, function ( radio ) {
 				radio.checked = radio.value === value;
 			} );
-			applyKind();
+			applyChoices();
 		}
 
 		// The email input in use: each kind and category group has its own.
@@ -79,18 +83,29 @@
 			return form.querySelector( '[name="email"]:not(:disabled)' );
 		}
 
-		function applyKind() {
-			var kind = currentKind();
-			var before = activeEmail();
-			var typed = before ? before.value : '';
-			Array.prototype.forEach.call( kindParts, function ( part ) {
-				var on = part.getAttribute( 'data-kind' ) === kind;
+		function showOnly( parts, attribute, value ) {
+			Array.prototype.forEach.call( parts, function ( part ) {
+				var on = part.getAttribute( attribute ) === value;
 				part.hidden = ! on;
 				if ( part.tagName === 'FIELDSET' ) {
 					part.disabled = ! on;
 				}
 			} );
-			// Switching kind should not lose an email already typed.
+		}
+
+		function applyChoices() {
+			var kind = currentKind();
+			var child = form.querySelector( '[name="leave_for"][value="child"]' );
+			var before = activeEmail();
+			var typed = before ? before.value : '';
+			showOnly( kindParts, 'data-kind', kind );
+			// Joining always uses the ordinary labels.
+			showOnly(
+				whoParts,
+				'data-who',
+				kind === 'leave' && child && child.checked ? 'child' : 'self'
+			);
+			// Switching should not lose an email already typed.
 			var after = activeEmail();
 			if ( after && after.value === '' ) {
 				after.value = typed;
@@ -146,19 +161,19 @@
 			applyCategory( category.value );
 		}
 
-		if ( kindRadios.length ) {
-			Array.prototype.forEach.call( kindRadios, function ( radio ) {
+		[ kindRadios, whoRadios ].forEach( function ( radios ) {
+			Array.prototype.forEach.call( radios, function ( radio ) {
 				radio.addEventListener( 'change', function () {
 					clearInvalid();
 					setStatus( '' );
-					applyKind();
+					applyChoices();
 				} );
 			} );
-			if ( /[?&]kind=leave(&|$)/.test( window.location.search ) ) {
-				selectKind( 'leave' );
-			} else {
-				applyKind();
-			}
+		} );
+		if ( kindRadios.length && /[?&]kind=leave(&|$)/.test( window.location.search ) ) {
+			selectKind( 'leave' );
+		} else {
+			applyChoices();
 		}
 
 		// Second guardian's own address: shown and required only when ticked.
@@ -270,9 +285,7 @@
 							applyCategory( '' );
 						}
 						// Stay on the kind just sent, so the thank-you text matches.
-						if ( kindRadios.length ) {
-							selectKind( kind );
-						}
+						selectKind( kind );
 						applyOwnAddress();
 						Array.prototype.forEach.call(
 							form.querySelectorAll( 'details' ),

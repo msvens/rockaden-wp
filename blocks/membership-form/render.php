@@ -12,6 +12,9 @@
  * kinds are then rendered, marked data-kind="<kind>", and view.js shows the
  * chosen one the same way. Join is preselected.
  *
+ * A leave request is for the visitor ("self", preselected) or for their child.
+ * What differs between the two is marked data-who="<self|child>".
+ *
  * Labels are translated server-side (respecting the visitor's cookie locale);
  * the messages view.js needs are passed as data-* attributes. Headings and
  * introductions are ordinary heading / paragraph blocks placed around this one.
@@ -82,22 +85,59 @@ $required_marker = static function (): void {
 };
 
 /**
+ * Print the attributes of a fieldset that belongs to one answer to "Who is
+ * leaving?". Starts out as "self".
+ *
+ * @param string $who 'self' or 'child'.
+ */
+$who_attrs = static function ( string $who ): void {
+	echo ' data-who="' . esc_attr( $who ) . '"';
+	if ( 'self' !== $who ) {
+		echo ' hidden disabled';
+	}
+};
+
+/**
+ * A label for a field about the member, worded for a child when a guardian
+ * asks to leave on their behalf. A form that cannot send a leave request only
+ * needs the ordinary wording.
+ *
+ * @param string $own   Label when the member fills in the form, and when joining.
+ * @param string $child Label when a guardian does.
+ * @return string|array<string, string>
+ */
+$member_label = static function ( string $own, string $child ) use ( $kinds ) {
+	return in_array( 'leave', $kinds, true )
+		? [
+			'self'  => $own,
+			'child' => $child,
+		]
+		: $own;
+};
+
+/**
  * One labelled input. $id_suffix keeps ids unique when the same field name
  * appears in two groups (only one of which is ever enabled).
  *
- * @param string               $name      Field name (matches the REST param).
- * @param string               $label     Visible label.
- * @param array<string, mixed> $input     Extra input attributes (true = bare attribute).
- * @param string               $hint      Optional hint below the input.
- * @param string               $id_suffix Optional id suffix.
+ * @param string                       $name      Field name (matches the REST param).
+ * @param string|array<string, string> $label     Visible label, or one per data-who (see $member_label).
+ * @param array<string, mixed>         $input     Extra input attributes (true = bare attribute).
+ * @param string                       $hint      Optional hint below the input.
+ * @param string                       $id_suffix Optional id suffix.
  */
-$field = static function ( string $name, string $label, array $input = [], string $hint = '', string $id_suffix = '' ) use ( $uid, $required_marker ): void {
+$field = static function ( string $name, $label, array $input = [], string $hint = '', string $id_suffix = '' ) use ( $uid, $required_marker ): void {
 	$id = $uid . '-' . $name . $id_suffix;
 	?>
 	<p class="rockaden-membership__field">
 		<label for="<?php echo esc_attr( $id ); ?>">
 			<?php
-			echo esc_html( $label );
+			if ( is_array( $label ) ) {
+				foreach ( $label as $who => $text ) {
+					echo '<span data-who="' . esc_attr( $who ) . '"' . ( 'self' === $who ? '' : ' hidden' ) . '>' . esc_html( $text ) . '</span>';
+				}
+			} else {
+				echo esc_html( $label );
+			}
 			if ( ! empty( $input['required'] ) ) {
 				$required_marker();
 			}
@@ -232,13 +272,27 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 			</fieldset>
 		<?php endif; ?>
 
+		<?php if ( in_array( 'leave', $kinds, true ) ) : ?>
+			<fieldset class="rockaden-membership__group rockaden-membership__choice"<?php $kind_attrs( 'leave' ); ?>>
+				<legend><?php esc_html_e( 'Who is leaving?', 'rockaden-theme' ); ?></legend>
+				<label>
+					<input type="radio" name="leave_for" value="self" checked />
+					<?php esc_html_e( 'Myself', 'rockaden-theme' ); ?>
+				</label>
+				<label>
+					<input type="radio" name="leave_for" value="child" />
+					<?php esc_html_e( 'My child', 'rockaden-theme' ); ?>
+				</label>
+			</fieldset>
+		<?php endif; ?>
+
 		<?php // No heading here: the page around the form says who it is for. ?>
 		<div class="rockaden-membership__group">
 			<div class="rockaden-membership__row">
 				<?php
 				$field(
 					'first_name',
-					__( 'First name', 'rockaden-theme' ),
+					$member_label( __( 'First name', 'rockaden-theme' ), __( 'Child\'s first name', 'rockaden-theme' ) ),
 					[
 						'required'  => true,
 						'maxlength' => 100,
@@ -246,7 +300,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 				);
 				$field(
 					'last_name',
-					__( 'Last name', 'rockaden-theme' ),
+					$member_label( __( 'Last name', 'rockaden-theme' ), __( 'Child\'s last name', 'rockaden-theme' ) ),
 					[
 						'required'  => true,
 						'maxlength' => 100,
@@ -258,7 +312,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 			if ( $use_pnr ) {
 				$field(
 					'personnummer',
-					__( 'Personal identity number', 'rockaden-theme' ),
+					$member_label( __( 'Personal identity number', 'rockaden-theme' ), __( 'Child\'s personal identity number', 'rockaden-theme' ) ),
 					[
 						'required'     => true,
 						'maxlength'    => 15,
@@ -270,7 +324,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 			} else {
 				$field(
 					'birthdate',
-					__( 'Date of birth', 'rockaden-theme' ),
+					$member_label( __( 'Date of birth', 'rockaden-theme' ), __( 'Child\'s date of birth', 'rockaden-theme' ) ),
 					[
 						'required'     => true,
 						'maxlength'    => 10,
@@ -444,19 +498,39 @@ $wrapper_attributes = get_block_wrapper_attributes( [ 'class' => 'rockaden-membe
 
 		<?php if ( in_array( 'leave', $kinds, true ) ) : ?>
 			<fieldset class="rockaden-membership__kind"<?php $kind_attrs( 'leave' ); ?>>
-			<?php
-			$field(
-				'email',
-				__( 'Email', 'rockaden-theme' ),
-				[
-					'type'         => 'email',
-					'required'     => true,
-					'autocomplete' => 'email',
-				],
-				__( 'We will send a confirmation here.', 'rockaden-theme' ),
-				'-leave'
-			);
-			?>
+				<?php foreach ( [ 'self', 'child' ] as $who ) : ?>
+					<fieldset class="rockaden-membership__group"<?php $who_attrs( $who ); ?>>
+						<?php
+						if ( 'child' === $who ) :
+							?>
+							<legend><?php esc_html_e( 'Parent or guardian', 'rockaden-theme' ); ?></legend>
+							<?php
+							$field(
+								'guardian_name',
+								__( 'Name', 'rockaden-theme' ),
+								[
+									'required'     => true,
+									'maxlength'    => 200,
+									'autocomplete' => 'name',
+								],
+								'',
+								'-leave'
+							);
+						endif;
+						$field(
+							'email',
+							__( 'Email', 'rockaden-theme' ),
+							[
+								'type'         => 'email',
+								'required'     => true,
+								'autocomplete' => 'email',
+							],
+							__( 'We will send a confirmation here.', 'rockaden-theme' ),
+							'-leave-' . $who
+						);
+					?>
+					</fieldset>
+				<?php endforeach; ?>
 			</fieldset>
 		<?php endif; ?>
 
