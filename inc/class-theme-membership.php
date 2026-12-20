@@ -817,9 +817,7 @@ class Rockaden_Theme_Membership {
 
 	/**
 	 * Labelled lines describing a request, for the email and the admin view.
-	 * Empty fields are left out. The personnummer is never included: the
-	 * email sits in a mailbox long after the request is deleted, so it is
-	 * only shown in wp-admin.
+	 * Empty fields are left out.
 	 *
 	 * @param array<string, string> $data Record (field => value).
 	 * @return array<string, array{0: string, 1: string}> Field => [label, value].
@@ -833,6 +831,7 @@ class Rockaden_Theme_Membership {
 			'category'          => [ __( 'Category', 'rockaden-theme' ), self::category_label( $data['category'] ?? '' ) ],
 			'name'              => [ __( 'Name', 'rockaden-theme' ), trim( ( $data['first_name'] ?? '' ) . ' ' . ( $data['last_name'] ?? '' ) ) ],
 			'birthdate'         => [ __( 'Date of birth', 'rockaden-theme' ), $data['birthdate'] ?? '' ],
+			'personnummer'      => [ __( 'Personal identity number', 'rockaden-theme' ), self::format_personnummer( $data['personnummer'] ?? '' ) ],
 			'guardian_name'     => [ __( 'Parent or guardian', 'rockaden-theme' ), $data['guardian_name'] ?? '' ],
 			'email'             => [
 				$by_guardian
@@ -852,6 +851,15 @@ class Rockaden_Theme_Membership {
 			'locale'            => [ __( 'Language', 'rockaden-theme' ), self::used_english( $data ) ? __( 'English', 'rockaden-theme' ) : '' ],
 		];
 		return array_filter( $rows, fn ( $row ) => '' !== $row[1] );
+	}
+
+	/**
+	 * A stored personnummer (twelve digits) as YYYYMMDD-NNNN, or ''.
+	 *
+	 * @param string $personnummer Stored value.
+	 */
+	private static function format_personnummer( string $personnummer ): string {
+		return '' === $personnummer ? '' : substr( $personnummer, 0, 8 ) . '-' . substr( $personnummer, 8 );
 	}
 
 	/**
@@ -949,9 +957,6 @@ class Rockaden_Theme_Membership {
 		[ $subject, $body ] = self::in_swedish(
 			function () use ( $data, $url ): array {
 				$rows = self::describe( $data );
-				if ( '' !== $data['personnummer'] ) {
-					$rows['personnummer'] = [ __( 'Personal identity number', 'rockaden-theme' ), __( 'Shown in the request in the admin', 'rockaden-theme' ) ];
-				}
 
 				// The submitted data sits in its own framed card so it reads as
 				// "what the visitor typed", apart from our own text around it.
@@ -1156,12 +1161,6 @@ class Rockaden_Theme_Membership {
 					</td>
 				</tr>
 			<?php endforeach; ?>
-			<?php if ( '' !== $data['personnummer'] ) : ?>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Personal identity number', 'rockaden-theme' ); ?></th>
-					<td><?php echo esc_html( substr( $data['personnummer'], 0, 8 ) . '-' . substr( $data['personnummer'], 8 ) ); ?></td>
-				</tr>
-			<?php endif; ?>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Received', 'rockaden-theme' ); ?></th>
 					<td><?php echo esc_html( get_the_date( 'Y-m-d H:i', $post ) ); ?></td>
