@@ -64,9 +64,9 @@ class Rockaden_Theme_Membership_Settings {
 			'schools'        => '',
 			// 'birthdate' or 'personnummer': which one the form collects.
 			'id_field'       => 'birthdate',
-			// Info letters: locale => [ 'default' | category slug => letter ID ].
-			// A missing slot means none (a category then uses the default). See
-			// Rockaden_Theme_Info_Letter::resolve().
+			// Info letters: locale => [ 'default' | category slug | 'leave' => letter ID ].
+			// A missing slot means none (a category then uses the default; leave
+			// does not). See Rockaden_Theme_Info_Letter::resolve() and resolve_leave().
 			'letters'        => [],
 			// A school's own letter, ahead of the Skolschack one:
 			// school name => [ locale => letter ID ].
@@ -231,7 +231,7 @@ class Rockaden_Theme_Membership_Settings {
 			: [];
 		$options['letters'] = [];
 		foreach ( Rockaden_Theme_I18n::ALLOWED as $locale ) {
-			foreach ( array_merge( [ 'default' ], Rockaden_Theme_Membership::CATEGORIES ) as $slot ) {
+			foreach ( array_merge( [ 'default', Rockaden_Theme_Info_Letter::LEAVE_SLOT ], Rockaden_Theme_Membership::CATEGORIES ) as $slot ) {
 				$id = (int) ( $letters[ $locale ][ $slot ] ?? 0 );
 				if ( Rockaden_Theme_Info_Letter::POST_TYPE === get_post_type( $id ) ) {
 					$options['letters'][ $locale ][ $slot ] = $id;
@@ -339,6 +339,7 @@ class Rockaden_Theme_Membership_Settings {
 				<h2><?php esc_html_e( 'Info letters', 'rockaden-theme' ); ?></h2>
 				<p class="description">
 					<?php esc_html_e( 'Sent below the confirmation to someone who applies, in the language they used the site in. A category without its own letter gets the default; with no default either, only the short confirmation is sent. Never a letter in the other language.', 'rockaden-theme' ); ?>
+					<?php esc_html_e( 'Someone who asks to leave gets the Leave letter when there is one, never the default. It is sent when the request arrives, before anyone has handled it.', 'rockaden-theme' ); ?>
 					<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . Rockaden_Theme_Info_Letter::POST_TYPE ) ); ?>"><?php esc_html_e( 'Write letters', 'rockaden-theme' ); ?></a>
 				</p>
 				<table class="form-table">
@@ -386,8 +387,8 @@ class Rockaden_Theme_Membership_Settings {
 	}
 
 	/**
-	 * The rows of the letter table: a default row, one per category and,
-	 * last, one per school (and per school no longer on the list that still
+	 * The rows of the letter table: a default row, one per category,
+	 * one for requests to leave and, last, one per school (and per school no longer on the list that still
 	 * has a letter). Last because the schools make a long list. Each row knows
 	 * its field names and choices.
 	 *
@@ -432,7 +433,15 @@ class Rockaden_Theme_Membership_Settings {
 				'school'  => '',
 			];
 		}
-		$names = array_values( array_unique( array_merge( Rockaden_Theme_Membership::schools(), array_map( 'strval', array_keys( $by_name ) ) ) ) );
+		$rows[] = [
+			'label'   => Rockaden_Theme_Membership::kind_label( 'leave' ),
+			'field'   => 'letters[%s][' . Rockaden_Theme_Info_Letter::LEAVE_SLOT . ']',
+			'hidden'  => [],
+			'current' => $slot( Rockaden_Theme_Info_Letter::LEAVE_SLOT ),
+			'none'    => __( '— None —', 'rockaden-theme' ),
+			'school'  => '',
+		];
+		$names  = array_values( array_unique( array_merge( Rockaden_Theme_Membership::schools(), array_map( 'strval', array_keys( $by_name ) ) ) ) );
 		foreach ( $names as $i => $name ) {
 			$rows[] = [
 				'label'   => $name,

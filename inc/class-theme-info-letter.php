@@ -26,6 +26,9 @@ class Rockaden_Theme_Info_Letter {
 
 	public const POST_TYPE = 'rc_info_letter';
 
+	/** The letter setting for requests to leave, beside 'default' and the category slugs. */
+	public const LEAVE_SLOT = 'leave';
+
 	/** Output modes. The letter-section block keeps or drops its content by these. */
 	public const MODE_EMAIL = 'email';
 	public const MODE_PRINT = 'print';
@@ -537,6 +540,27 @@ class Rockaden_Theme_Info_Letter {
 		}
 		$ids[] = (int) ( $map[ $category ] ?? 0 );
 		$ids[] = (int) ( $map['default'] ?? 0 );
+		return self::first_published( $ids );
+	}
+
+	/**
+	 * The letter for someone asking to leave, in their language, or null. It
+	 * has a setting of its own and never falls back to the default letter,
+	 * which is written for people joining.
+	 *
+	 * @param string $locale One of Rockaden_Theme_I18n::ALLOWED.
+	 */
+	public static function resolve_leave( string $locale ): ?WP_Post {
+		$letters = Rockaden_Theme_Membership_Settings::get()['letters'];
+		return self::first_published( [ (int) ( $letters[ $locale ][ self::LEAVE_SLOT ] ?? 0 ) ] );
+	}
+
+	/**
+	 * The first of these letters that is published, or null.
+	 *
+	 * @param array<int, int> $ids Letter IDs, 0 for none.
+	 */
+	private static function first_published( array $ids ): ?WP_Post {
 		foreach ( $ids as $id ) {
 			$letter = self::published( $id );
 			if ( $letter ) {

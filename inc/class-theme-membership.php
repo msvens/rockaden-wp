@@ -23,7 +23,7 @@ class Rockaden_Theme_Membership {
 
 	public const POST_TYPE = 'rc_member_request';
 
-	/** Request kinds. Also the block's `variant` values. */
+	/** Request kinds. Also the block's `variant` values, besides `choice` (the visitor picks). */
 	public const KINDS = [ 'join', 'leave' ];
 
 	/** Membership categories, in display order. Stored as these slugs. */
@@ -78,6 +78,10 @@ class Rockaden_Theme_Membership {
 		'rc_mr_last_name',
 		'rc_mr_birthdate',
 		'rc_mr_personnummer',
+		// Leave requests: 'self', or 'child' when a guardian sends it. Missing
+		// on requests from before the form asked.
+		'rc_mr_leave_for',
+		// Junior join requests, and leave requests for a child.
 		'rc_mr_guardian_name',
 		'rc_mr_email',
 		'rc_mr_phone',
@@ -444,6 +448,8 @@ class Rockaden_Theme_Membership {
 		$junior   = $join && in_array( $category, self::JUNIOR_CATEGORIES, true );
 		$school   = $join && 'skolschack' === $category;
 		$pnr      = self::uses_personnummer();
+		$for      = (string) ( $params['leave_for'] ?? '' );
+		$for      = 'leave' === $kind && in_array( $for, [ 'self', 'child' ], true ) ? $for : '';
 
 		$data = [
 			'kind'          => $kind,
@@ -455,7 +461,8 @@ class Rockaden_Theme_Membership {
 			// typed, so validation can say what is wrong with it.
 			'birthdate'     => $pnr ? '' : self::normalize_birthdate( $text( 'birthdate', 20 ) ),
 			'personnummer'  => $pnr ? self::normalize_personnummer( $text( 'personnummer', 20 ) ) : '',
-			'guardian_name' => $junior ? $text( 'guardian_name', 200 ) : '',
+			'leave_for'     => $for,
+			'guardian_name' => $junior || 'child' === $for ? $text( 'guardian_name', 200 ) : '',
 			'email'         => sanitize_email( (string) ( $params['email'] ?? '' ) ),
 			'phone'         => $join ? $text( 'phone', 30 ) : '',
 			'school'        => $school ? $text( 'school', 200 ) : '',
@@ -543,8 +550,9 @@ class Rockaden_Theme_Membership {
 			return $identity;
 		}
 
-		$join = 'join' === $data['kind'];
-		if ( $join && in_array( $data['category'], self::JUNIOR_CATEGORIES, true ) && '' === $data['guardian_name'] ) {
+		$join        = 'join' === $data['kind'];
+		$by_guardian = $join ? in_array( $data['category'], self::JUNIOR_CATEGORIES, true ) : 'child' === $data['leave_for'];
+		if ( $by_guardian && '' === $data['guardian_name'] ) {
 			return self::problem( 'guardian_name', __( 'Enter the parent\'s or guardian\'s name.', 'rockaden-theme' ) );
 		}
 		if ( '' === $data['email'] || ! is_email( $data['email'] ) ) {
@@ -817,15 +825,17 @@ class Rockaden_Theme_Membership {
 	 * @return array<string, array{0: string, 1: string}> Field => [label, value].
 	 */
 	private static function describe( array $data ): array {
-		$junior = in_array( $data['category'] ?? '', self::JUNIOR_CATEGORIES, true );
-		$rows   = [
+		$by_guardian = 'join' === ( $data['kind'] ?? '' )
+			? in_array( $data['category'] ?? '', self::JUNIOR_CATEGORIES, true )
+			: 'child' === ( $data['leave_for'] ?? '' );
+		$rows        = [
 			'kind'              => [ __( 'Type', 'rockaden-theme' ), self::kind_label( $data['kind'] ?? '' ) ],
 			'category'          => [ __( 'Category', 'rockaden-theme' ), self::category_label( $data['category'] ?? '' ) ],
 			'name'              => [ __( 'Name', 'rockaden-theme' ), trim( ( $data['first_name'] ?? '' ) . ' ' . ( $data['last_name'] ?? '' ) ) ],
 			'birthdate'         => [ __( 'Date of birth', 'rockaden-theme' ), $data['birthdate'] ?? '' ],
 			'guardian_name'     => [ __( 'Parent or guardian', 'rockaden-theme' ), $data['guardian_name'] ?? '' ],
 			'email'             => [
-				'join' === ( $data['kind'] ?? '' ) && $junior
+				$by_guardian
 					? __( 'Email (parent or guardian)', 'rockaden-theme' )
 					: __( 'Email', 'rockaden-theme' ),
 				$data['email'] ?? '',
@@ -852,6 +862,32 @@ class Rockaden_Theme_Membership {
 	 */
 	private static function leave_check_text(): string {
 		return __( 'The form does not verify who sent it. Compare name, date of birth and email with the member register, and confirm with the member (or guardian) using the contact details in the register, not by replying to this email. If anything does not match, or the member does not know about the request, do not remove the member. Mark the request handled anyway.', 'rockaden-theme' );
+	}
+
+	/**
+	 * Whether someone under 18 asked to leave by themselves. Accepted, since
+	 * older teenagers may well handle this on their own, but pointed out to
+	 * the person handling it.
+	 *
+	 * @param array<string, string> $data Record.
+	 * @param string                $sent Date the request was sent, YYYY-MM-DD.
+	 */
+	private static function is_minor_leaving_alone( array $data, string $sent ): bool {
+		if ( 'self' !== $data['leave_for'] ) {
+			return false;
+		}
+		// One of the two is set, depending on the setting when it was sent.
+		$born = '' !== $data['birthdate']
+			? str_replace( '-', '', $data['birthdate'] )
+			: substr( $data['personnummer'], 0, 8 );
+		return (int) $born + 180000 > (int) str_replace( '-', '', $sent );
+	}
+
+	/**
+	 * The note shown for such a request, in the email and in wp-admin.
+	 */
+	private static function minor_text(): string {
+		return __( 'The member is under 18 and sent this request themselves, according to the form. Consider contacting a parent or guardian, using the contact details in the member register.', 'rockaden-theme' );
 	}
 
 	/**
@@ -950,7 +986,11 @@ class Rockaden_Theme_Membership {
 				if ( 'leave' === $data['kind'] ) {
 					$html .= '<div style="margin:20px 0 0;max-width:560px;padding:12px 16px;background:#fef3c7;border-left:4px solid #d97706;">'
 						. '<p style="margin:0 0 6px;font-weight:600;">' . esc_html__( 'Check before removing anyone', 'rockaden-theme' ) . '</p>'
-						. '<p style="margin:0;">' . esc_html( self::leave_check_text() ) . '</p></div>';
+						. '<p style="margin:0;">' . esc_html( self::leave_check_text() ) . '</p>'
+						. ( self::is_minor_leaving_alone( $data, current_time( 'Y-m-d' ) )
+							? '<p style="margin:10px 0 0;font-weight:600;">' . esc_html( self::minor_text() ) . '</p>'
+							: '' )
+						. '</div>';
 				}
 				$html .= '<p style="margin:24px 0 8px;"><a href="' . esc_url( $url ) . '" style="display:inline-block;padding:10px 18px;background:#2563eb;color:#ffffff;text-decoration:none;border-radius:4px;font-weight:600;">'
 					. esc_html__( 'Open the request', 'rockaden-theme' ) . '</a></p>';
@@ -981,9 +1021,9 @@ class Rockaden_Theme_Membership {
 	 * letter keeps that rule: its placeholders only take values from settings
 	 * (see Rockaden_Theme_Info_Letter::values()).
 	 *
-	 * A join request with an info letter set up for its category and language
-	 * gets the letter below the receipt line, as HTML; everything else gets the
-	 * plain-text receipt.
+	 * With an info letter set up (for the category when joining, or for leaving)
+	 * in the visitor's language, the letter goes below the receipt line, as
+	 * HTML; otherwise the receipt is plain text.
 	 *
 	 * @param int                   $post_id Stored request, to record the letter on.
 	 * @param array<string, string> $data    Sanitized record.
@@ -1017,7 +1057,7 @@ class Rockaden_Theme_Membership {
 
 		$letter = 'join' === $data['kind']
 			? Rockaden_Theme_Info_Letter::resolve( $data['category'], self::$locale, $data['school'] )
-			: null;
+			: Rockaden_Theme_Info_Letter::resolve_leave( self::$locale );
 
 		if ( null === $letter ) {
 			$body = implode( "\n\n", $lines );
@@ -1184,7 +1224,12 @@ class Rockaden_Theme_Membership {
 			?>
 			<p><strong><?php echo esc_html_x( 'New', 'request status', 'rockaden-theme' ); ?></strong></p>
 			<?php if ( 'leave' === get_post_meta( $post->ID, 'rc_mr_kind', true ) ) : ?>
-				<div class="notice notice-warning inline"><p><?php echo esc_html( self::leave_check_text() ); ?></p></div>
+				<div class="notice notice-warning inline">
+					<p><?php echo esc_html( self::leave_check_text() ); ?></p>
+					<?php if ( self::is_minor_leaving_alone( self::load( $post->ID ), (string) get_the_date( 'Y-m-d', $post ) ) ) : ?>
+						<p><strong><?php echo esc_html( self::minor_text() ); ?></strong></p>
+					<?php endif; ?>
+				</div>
 			<?php endif; ?>
 			<p><a class="button button-primary" href="<?php echo esc_url( self::status_url( $post->ID, 'handled' ) ); ?>"><?php esc_html_e( 'Mark as handled', 'rockaden-theme' ); ?></a></p>
 			<?php

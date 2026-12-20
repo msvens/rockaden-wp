@@ -37,12 +37,17 @@
 							options: [
 								{ label: 'Join (Anmälan)', value: 'join' },
 								{ label: 'Leave (Utträde)', value: 'leave' },
+								{ label: 'Visitor chooses', value: 'choice' },
 							],
+							help:
+								'choice' === attributes.variant
+									? 'Join is preselected. Add ?kind=leave to a link to this page to preselect Leave.'
+									: undefined,
 							onChange: function ( val ) {
 								setAttributes( { variant: val } );
 							},
 						} ),
-						// Only a join form has a category (see render.php).
+						// Only a join request has a category (see render.php).
 						'leave' === attributes.variant ? null : el( SelectControl, {
 							label: 'Category',
 							help: 'Fix the category to hide the picker, e.g. on the Skolschack page.',
