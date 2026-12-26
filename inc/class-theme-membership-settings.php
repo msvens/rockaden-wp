@@ -331,7 +331,7 @@ class Rockaden_Theme_Membership_Settings {
 								<label><input type="radio" name="id_field" value="birthdate" <?php checked( $options['id_field'], 'birthdate' ); ?> /> <?php esc_html_e( 'Birth date', 'rockaden-theme' ); ?></label><br />
 								<label><input type="radio" name="id_field" value="personnummer" <?php checked( $options['id_field'], 'personnummer' ); ?> /> <?php esc_html_e( 'Full personnummer', 'rockaden-theme' ); ?></label>
 							</fieldset>
-							<p class="description"><?php esc_html_e( 'Collect only what the member register needs. A personnummer is shown in the admin only, never in the notification email.', 'rockaden-theme' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Collect only what the member register needs. It is included in the notification email to the club.', 'rockaden-theme' ); ?></p>
 						</td>
 					</tr>
 				</table>
